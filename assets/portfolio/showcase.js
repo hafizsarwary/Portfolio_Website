@@ -58,6 +58,9 @@
       card.classList.toggle('is-selected', j === active);
       card.querySelector('button').setAttribute('aria-pressed', String(j === active));
     });
+    document.getElementById('current-project').textContent = String(active + 1).padStart(2, '0');
+    document.querySelector('.gallery-position').setAttribute('aria-label', `Project ${active + 1} of ${projects.length}`);
+    document.querySelectorAll('.project-segment').forEach((segment, j) => segment.setAttribute('aria-pressed', String(j === active)));
     const selected = rail.children[active];
     const inset = parseFloat(window.getComputedStyle(rail).paddingLeft);
     rail.scrollTo({left:Math.max(0, selected.offsetLeft - rail.offsetLeft - inset), behavior:reducedMotion.matches || immediate ? 'instant' : 'smooth'});
@@ -68,37 +71,30 @@
     }
   }
 
-  const previous = document.getElementById('previous-project');
-  const next = document.getElementById('next-project');
-  const scrollbar = document.getElementById('gallery-scroll');
-  document.getElementById('project-total').textContent = projects.length;
-  function updateScrollControls() {
-    const maximum = rail.scrollWidth - rail.clientWidth;
-    previous.disabled = rail.scrollLeft <= 2;
-    next.disabled = rail.scrollLeft >= maximum - 2;
-    scrollbar.disabled = maximum <= 0;
-    scrollbar.value = maximum > 0 ? Math.round(1000 * rail.scrollLeft / maximum) : 0;
-    scrollbar.setAttribute('aria-valuetext', `${Math.round(Number(scrollbar.value) / 10)}% through ${projects.length} projects`);
-    scrollbar.style.setProperty('--thumb-size', `${Math.max(44, Math.min(160, rail.clientWidth * rail.clientWidth / rail.scrollWidth))}px`);
-  }
-  function scrollCards(direction) {
-    rail.scrollBy({left: direction * rail.clientWidth * .8, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  }
-  previous.addEventListener('click', () => scrollCards(-1));
-  next.addEventListener('click', () => scrollCards(1));
-  scrollbar.addEventListener('input', () => {
-    rail.scrollTo({left: Number(scrollbar.value) / 1000 * (rail.scrollWidth - rail.clientWidth), behavior:'instant'});
+  document.getElementById('previous-project').addEventListener('click', () => showProject(active - 1, true));
+  document.getElementById('next-project').addEventListener('click', () => showProject(active + 1, true));
+  const segments = [...document.querySelectorAll('.project-segment')];
+  segments.forEach((segment, i) => {
+    segment.addEventListener('click', () => showProject(i, true));
+    segment.addEventListener('keydown', event => {
+      let target;
+      if (event.key === 'ArrowRight') target = (i + 1) % projects.length;
+      if (event.key === 'ArrowLeft') target = (i - 1 + projects.length) % projects.length;
+      if (event.key === 'Home') target = 0;
+      if (event.key === 'End') target = projects.length - 1;
+      if (target === undefined) return;
+      event.preventDefault();
+      showProject(target, true);
+      segments[target].focus({preventScroll:true});
+    });
   });
-  rail.addEventListener('scroll', updateScrollControls, {passive:true});
-  new ResizeObserver(updateScrollControls).observe(rail);
   rail.addEventListener('keydown', event => {
     if (event.target !== rail || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (['ArrowLeft','ArrowRight'].includes(event.key)) {
       event.preventDefault();
-      scrollCards(event.key === 'ArrowRight' ? 1 : -1);
+      showProject(active + (event.key === 'ArrowRight' ? 1 : -1), true);
     }
   });
-  updateScrollControls();
 
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

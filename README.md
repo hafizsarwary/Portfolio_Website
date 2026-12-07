@@ -6,9 +6,9 @@ A portfolio for my geospatial intelligence, Earth observation and AI projects. T
 
 ## Use the page
 
-Each project card first opens a case study covering the question, data and methods, contribution, results, limitations and source links. The small eye button previews that project on the page. Previous/next buttons above the cards scroll the gallery manually. A visible scrollbar sits directly below the cards, and the total project count appears beside the controls. Nothing advances automatically. The Projects menu lists all nine case studies, and About presents my career story, timeline, current research and contact links.
+Each project card first opens a case study covering the question, data and methods, contribution, results, limitations and source links. The small eye button previews that project on the page. A numbered control bar below the cards shows the selected project, nine clickable segments and previous/next arrows. Select a segment or use the arrows to preview a project. Nothing advances automatically. The Projects menu lists all nine case studies, and About presents my career story, timeline, current research and contact links.
 
-On mobile, the introduction sits above a horizontally scrollable card row. Keyboard controls, native dialogs, focus styles and reduced-motion preferences are supported. Swipe, use the scrollbar, or focus the card rail and press the left/right arrow keys to browse. The eye button changes the featured project only when selected.
+On mobile, the introduction sits above a horizontally scrollable card row. Keyboard controls, native dialogs, focus styles and reduced-motion preferences are supported. Swipe to browse the cards, or use the numbered segments, arrows and keyboard controls to select a project. The featured project changes only after you select an eye button, segment or arrow.
 
 ## Run locally
 

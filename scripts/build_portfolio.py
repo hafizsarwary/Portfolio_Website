@@ -99,7 +99,16 @@ directory = start('Project case studies | Hafizullah Sarwary', 'Research questio
 home = (ROOT / 'index.html').read_text(encoding='utf-8')
 meta = metadata('Hafizullah Sarwary | Geospatial Intelligence, Earth Observation & AI', 'Geoinformatics engineer exploring the Earth through data. Research case studies in spatial AI, hydrology, Earth observation and environmental analysis.')
 home = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', '<!-- sharing:start -->\n' + meta + '\n<!-- sharing:end -->', home, flags=re.S)
-home = re.sub(r'(<strong id="project-total">)\d+(</strong>)', lambda m: m[1] + str(len(PROJECTS)) + m[2], home)
+segments = ''.join(f'<button class="project-segment" type="button" aria-label="Show project {i + 1} of {len(PROJECTS)}: {e(p["title"])}" aria-pressed="{str(i == 0).lower()}"></button>' for i, p in enumerate(PROJECTS))
+navigation = f'''<div class="gallery-pagination" role="group" aria-label="Project navigation">
+  <p class="gallery-position" aria-label="Project 1 of {len(PROJECTS)}"><span id="current-project">01</span><span class="position-total">/ <span id="project-total">{len(PROJECTS):02d}</span></span></p>
+  <div class="project-segments" role="group" aria-label="Choose a project">{segments}</div>
+  <div class="direction-buttons">
+    <button class="round-button" id="previous-project" aria-label="Previous project" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5"/></svg></button>
+    <button class="round-button next-project" id="next-project" aria-label="Next project" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5"/></svg></button>
+  </div>
+</div>'''
+home = re.sub(r'<!-- project-navigation:start -->.*?<!-- project-navigation:end -->', lambda m: '<!-- project-navigation:start -->\n' + navigation + '\n<!-- project-navigation:end -->', home, flags=re.S)
 rail = []
 eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
 for i, p in enumerate(PROJECTS):
