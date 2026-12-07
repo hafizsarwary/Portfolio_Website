@@ -121,4 +121,10 @@ home = re.sub(r'<noscript>.*?</noscript>', lambda m: fallback, home, flags=re.S)
 data = json.dumps(PROJECTS, ensure_ascii=False).replace('</', '<\\/')
 home = re.sub(r'<!-- project-data:start -->.*?<!-- project-data:end -->', lambda m: '<!-- project-data:start -->\n<script id="project-data" type="application/json">' + data + '</script>\n<!-- project-data:end -->', home, flags=re.S)
 (ROOT / 'index.html').write_text(home, encoding='utf-8')
+# Keep the standalone business page discoverable without changing the technical gallery.
+urls = [BASE, BASE + 'projects/'] + [BASE + f'projects/{p["id"]}.html' for p in PROJECTS]
+if (ROOT / 'entrepreneurship/index.html').is_file():
+    urls.append(BASE + 'entrepreneurship/')
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls) + '</urlset>\n'
+(ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
 print(f'Built {len(PROJECTS)} static case studies, project directory and homepage links.')

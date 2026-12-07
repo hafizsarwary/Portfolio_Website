@@ -70,3 +70,13 @@ Metrics are copied from the linked project sources and labelled with their evalu
 ## Repository scope
 
 Only the current homepage, case studies, their assets, favicons, project data and the content-generation script are kept. Unused template pages, libraries, fonts, images, draft text files and the old CV PDF have been removed.
+
+## Entrepreneurship
+
+[Entrepreneurship](https://hafizsarwary.github.io/Portfolio_Website/entrepreneurship/) presents Sawda.af and Ghazni Chief using the supplied business stories and eight original package images. Historical founder-reported figures remain separate from Ghazni Chief’s reported performance after my 2023 exit. The page uses the existing dark green and gold identity and shares the portfolio’s fonts, favicon and social preview.
+
+`entrepreneurship/index.html` contains the standalone page and optional click-to-load YouTube player. Its direct video link also works without JavaScript. Images are in `assets/entrepreneurship/`. The homepage links to it immediately after About; technical projects remain in their existing gallery.
+
+The original report link returned 404 and has been replaced with the publisher’s working PDF URL. The YouTube embed was tested with actual playback. Google’s short link resolves to Ghazni Chief; automated browsers may see a verification challenge. The supplied Facebook photo links are retained and can show login prompts, so full-size menu images are also linked locally. No accounts are required to read the business stories or view the supplied images.
+
+`scripts/build_portfolio.py` maintains `sitemap.xml`, including Entrepreneurship and the existing case-study URLs. `robots.txt` points to the sitemap.

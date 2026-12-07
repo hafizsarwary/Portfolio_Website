@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hafizsarwary.github.io/Portfolio_Website/sitemap.xml
