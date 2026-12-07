@@ -39,7 +39,7 @@ def start(title, description, path):
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/portfolio/case-studies.css"></head><body>
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="case-header"><a class="identity" href="../"><img src="../favicon.svg?v=hs1" width="40" height="40" alt=""><span>Hafizullah Sarwary<small>Geoinformatics engineer</small></span></a><nav aria-label="Main navigation"><a href="index.html">All projects</a><a href="mailto:sarwary.hafiz@gmail.com">Contact</a></nav></header>'''
+<header class="case-header"><a class="identity" href="../"><img src="../favicon.svg?v=hs1" width="40" height="40" alt=""><span>Hafizullah Sarwary<small>Geoinformatics engineer</small></span></a><nav aria-label="Main navigation"><a href="index.html">All projects</a><a href="../contact/">Contact</a></nav></header>'''
 
 
 END = '''<footer class="case-footer"><a href="../">Back to the portfolio</a><p>Geospatial Intelligence. Earth Observation. AI</p></footer></body></html>'''
@@ -125,6 +125,13 @@ home = re.sub(r'<!-- project-data:start -->.*?<!-- project-data:end -->', lambda
 urls = [BASE, BASE + 'projects/'] + [BASE + f'projects/{p["id"]}.html' for p in PROJECTS]
 if (ROOT / 'entrepreneurship/index.html').is_file():
     urls.append(BASE + 'entrepreneurship/')
+contact_path = ROOT / 'contact/index.html'
+if contact_path.is_file():
+    urls.append(BASE + 'contact/')
+    contact = contact_path.read_text(encoding='utf-8')
+    contact_meta = metadata('Contact | Hafizullah Sarwary', 'Contact Hafizullah Sarwary for research, engineering and project enquiries. Email, Gmail and professional profile links.', 'contact/')
+    contact = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', lambda m: '<!-- sharing:start -->\n' + contact_meta + '\n<!-- sharing:end -->', contact, flags=re.S)
+    contact_path.write_text(contact, encoding='utf-8')
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls) + '</urlset>\n'
 (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
 print(f'Built {len(PROJECTS)} static case studies, project directory and homepage links.')

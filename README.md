@@ -80,3 +80,7 @@ Only the current homepage, case studies, their assets, favicons, project data an
 The original report link returned 404 and has been replaced with the publisher’s working PDF URL. The YouTube embed was tested with actual playback. Google’s short link resolves to Ghazni Chief; automated browsers may see a verification challenge. The supplied Facebook photo links are retained and can show login prompts, so full-size menu images are also linked locally. No accounts are required to read the business stories or view the supplied images.
 
 `scripts/build_portfolio.py` maintains `sitemap.xml`, including Entrepreneurship and the existing case-study URLs. `robots.txt` points to the sitemap.
+
+## Contact
+
+Contact links open a standalone page with a visible email address, a copy button, Gmail compose and an optional email-app link. Opening Contact works without configuring a desktop mail handler. The address and links remain available without JavaScript; if clipboard access is blocked, the copy button selects the address for manual copying.
