@@ -1341,3 +1341,20 @@ html.js button[data-open] {display:inline-flex}
 .no-script article {padding:20px 0;border-top:1px solid #ffffff36}
 .no-script article a {display:inline;margin:0}
 .no-script article p {margin-top:9px;color:#d0d7d0}
+
+.about-journey {margin-top:20px}
+.about-journey p+p {margin-top:17px}
+.career-section,.research-next {margin-top:30px;padding-top:25px;border-top:1px solid #d7ddce}
+.career-section h3,.research-next h3 {font-size:20px;line-height:1.45;color:#244d3b;margin:0 0 17px}
+.career-timeline {list-style:none;padding:0;margin:0}
+.career-timeline li {display:grid;grid-template-columns:100px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid #d7ddce}
+.career-timeline li:last-child {border-bottom:0;padding-bottom:0}
+.career-date {font-size:13px;font-weight:600;color:#52664f}
+.career-timeline h4 {font-size:15px;line-height:1.6;margin:0;font-weight:600}
+.career-timeline h4 span {font-weight:400;font-size:13px}
+.career-timeline p {font-size:14px;line-height:1.7;color:#52664f;margin:5px 0 0}
+.research-next .dialog-eyebrow {margin-bottom:10px}
+.research-next>p:last-child {margin:0}
+.about-layout>div {min-width:0}
+@media(max-width:480px){.career-timeline li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:380px){.about-layout h2{font-size:28px}}

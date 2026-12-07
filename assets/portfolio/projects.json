@@ -19,7 +19,7 @@
     "note": "Shared course project by five students at Politecnico di Milano. Validation was preliminary.",
     "focus": "Can a physics-based watershed model, supported by Earth observation and spatial inputs, provide flood-depth information useful for assessing exposed assets in the Florence sub-basin?",
     "data": "Terrain, river-network, land-cover and soil inputs were combined with meteorological forcing. The SHUD workflow represents surface and subsurface water movement on an unstructured triangular mesh, followed by flood-depth post-processing.",
-    "contribution": "I worked with the team on spatial and satellite inputs, the SHUD workflow, analysis and documentation. We discussed the modelling choices and interpreted the simulations together.",
+    "contribution": "I contributed to preparing spatial and satellite input data for the SHUD hydrological modelling workflow, project documentation and the interpretation of flood simulation results. We worked together to investigate how hydrological modelling and Earth observation could support flood damage and asset risk assessment.",
     "results": "The report demonstrates workflow feasibility through simulated daily flood-depth distributions for 14–17 March 2025 and a maximum-depth and risk-zone map for 14–18 March 2025. These are simulation outputs, with preliminary validation.",
     "limits": "The area totals in Figures 5 and 6 are not reconciled and should not be combined or compared directly. Further work needs independent flood observations, stronger calibration and validation, and consistent reporting of spatial extent and dates.",
     "stats": [],
@@ -39,7 +39,9 @@
         "Team report",
         "https://hafizsarwary.github.io/SHUD-EO-flood-assessment-Arno/assets/project-report.pdf"
       ]
-    ]
+    ],
+    "projectType": "Team research project",
+    "collaborative": true
   },
   {
     "id": "daqiq",
@@ -60,7 +62,7 @@
     "note": "Collaborative thesis with Miguel Angel Avila Santos. Shared analysis, implementation and interpretation.",
     "focus": "Do expert-weighted decisions and machine-learning predictions identify the same café locations in Milan, and do they agree on why those places are suitable?",
     "data": "OpenStreetMap, Urban Atlas 2021, ISTAT 2021 population and VIIRS 2024 night lights were harmonised on an H3 resolution-9 grid. AHP scores were compared with Random Forest predictions, using SHAP to examine differences in feature importance.",
-    "contribution": "A collaborative thesis with Miguel Angel Avila Santos. We worked together on data preparation, spatial analysis, modelling, explainability, interpretation and WebGIS development. I also helped coordinate the work and our discussions.",
+    "contribution": "I co-developed the research workflow, including spatial data preparation, AHP, Random Forest modelling, SHAP explainability, statistical analysis, interpretation and WebGIS development. I also contributed to coordinating the research activities and methodological discussions.",
     "results": "The study covered 1,743 candidate cells, with 971 retained after land-use filtering, and used 13 Random Forest features. Reported spatially grouped cross-validation AUC was 0.9462 ± 0.0211. Feature rankings did not show statistically meaningful AHP–SHAP agreement; the methods represent different decision perspectives.",
     "limits": "The target is mapped café co-presence, not profitability or survival. OSM completeness, a single-analyst AHP prior and café-density circularity affect interpretation. H3 grouping provides partial spatial separation. Future work should test other cities, independent business outcomes and richer demand and cost data.",
     "stats": [
@@ -83,6 +85,10 @@
       [
         "Processing notebooks",
         "https://github.com/hafizsarwary/DAQIQ/tree/main/pipeline"
+      ],
+      [
+        "Read Master's Thesis",
+        "https://hdl.handle.net/10589/258137"
       ]
     ],
     "sources": [
@@ -97,9 +103,22 @@
       [
         "Validation notebook",
         "https://github.com/hafizsarwary/DAQIQ/blob/main/pipeline/gold/06_Random_Forest_Training_and_Validation.ipynb"
+      ],
+      [
+        "Official thesis record",
+        "https://hdl.handle.net/10589/258137"
       ]
     ],
-    "cardTitle": "DAQIQ"
+    "cardTitle": "DAQIQ",
+    "projectType": "Collaborative master’s thesis",
+    "collaborative": true,
+    "thesis": {
+      "title": "Explainable Spatial AI for Urban Retail Site Selection: An AHP–SHAP Audit with WebGIS Delivery in Milan",
+      "university": "Politecnico di Milano",
+      "year": "2026",
+      "supervisor": "Prof. Giovanna Venuti",
+      "url": "https://hdl.handle.net/10589/258137"
+    }
   },
   {
     "id": "soil",
@@ -120,7 +139,7 @@
     "note": "With Ali Moeinkhah. Shared work, supervised by Prof. Fugini and Prof. Venuti. Evaluation remains exploratory.",
     "focus": "How do Sentinel-2 and Landsat-9 spectral features support exploratory classification of high and low clay and sand fractions in Semnan Province, Iran?",
     "data": "Satellite bands and vegetation indices were compared using Random Forest and SVM. SoilGrids-derived reference values were split at their dataset medians into binary clay and sand indicators at two soil depths.",
-    "contribution": "Ali Moeinkhah and I worked together on data preparation, classifier experiments, interpretation and reporting. Methods and results were developed through joint discussions.",
+    "contribution": "I worked with my teammate on satellite data preparation, feature extraction, Random Forest and SVM classification, model evaluation and interpretation of soil indicators using Sentinel-2 and Landsat-9 imagery.",
     "results": "The project produced training tables, classifier scripts, saved models, feature-importance figures and example prediction rasters. The current Random Forest evaluation applies SMOTE within training folds. Historical figures have not been regenerated by that code correction.",
     "limits": "SoilGrids-derived values are not independent field measurements. Shuffled cross-validation does not establish transfer to new regions, and the binary outputs are not a full soil-texture taxonomy. Spatially separated evaluation, recorded feature selection and regenerated outputs are needed.",
     "stats": [],
@@ -131,7 +150,9 @@
         "https://github.com/hafizsarwary/SoilTexture-Classification#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Collaborative research project",
+    "collaborative": true
   },
   {
     "id": "lsm",
@@ -149,21 +170,24 @@
     "credit": "Mont Blanc, 30 July 2001 · NASA / USGS Landsat 7",
     "url": "https://hafizsarwary.github.io/LSM/",
     "repo": "LSM",
-    "note": "Shared analysis and implementation. Population exposure describes people in susceptibility classes, rather than expected loss.",
+    "note": "Independent spatial analysis and WebGIS development. Population exposure describes people in susceptibility classes, rather than expected loss.",
     "focus": "Which areas of Ticino show higher landslide susceptibility, and how can the resulting classes be explored alongside population exposure?",
     "data": "Terrain derivatives, land use and proximity factors were prepared in QGIS. Dzetsaka supported the Random Forest susceptibility analysis. Exported susceptibility and population rasters are available through an OpenLayers WebGIS.",
-    "contribution": "As part of Group 20, I shared the spatial analysis, implementation and interpretation with the team. We discussed methods and outputs together, and I helped coordinate the work.",
+    "contribution": "I independently conducted spatial data processing, terrain analysis and Random Forest-based landslide susceptibility mapping. I developed an interactive WebGIS to visualise susceptibility classes, geographical factors and population exposure.",
     "results": "The WebGIS presents susceptibility rasters, explanatory layers, the existing error matrix and population-exposure summaries. Visitors can inspect the original analytical layers. Population in susceptibility classes is an exposure measure, rather than a prediction of casualties or loss.",
     "limits": "The repository does not fully record training-point provenance, feature preparation, the train/test split, model settings or class thresholds. Recovering these details and testing spatially independent locations are needed before making stronger performance claims.",
     "stats": [],
-    "creditLine": "Politecnico di Milano course project, Group 20. Shared team analysis and implementation.",
+    "creditLine": "Author: Hafizullah Sarwary. Independent project. Politecnico di Milano.",
     "sources": [
       [
         "Project methods and limitations",
         "https://github.com/hafizsarwary/LSM#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Independent project",
+    "collaborative": false,
+    "caseLocation": "Ticino · Politecnico di Milano"
   },
   {
     "id": "afghanistan",
@@ -181,10 +205,10 @@
     "credit": "Southern Afghanistan, 17 August 2004 · NASA Terra / MODIS",
     "url": "https://hafizsarwary.github.io/afghanistan-drought-displacement-map/",
     "repo": "afghanistan-drought-displacement-map",
-    "note": "Shared project work. The observed comparison does not establish drought as a cause of displacement.",
+    "note": "Independent research. The observed comparison does not establish drought as a cause of displacement.",
     "focus": "What can provincial vegetation anomalies and recorded internally displaced-person arrivals tell us when viewed together across Afghanistan from 2020 to 2022?",
     "data": "MODIS MOD13A3 v061 monthly NDVI was compared with a 2015–2019 baseline in Google Earth Engine. IOM DTM arrival records were aggregated to geoBoundaries provinces and joined in Python. Leaflet presents the annual comparisons and missing data.",
-    "contribution": "I worked with the team on data preparation, spatial joins, map development and interpretation. We discussed the methods and what the observations could support.",
+    "contribution": "I independently investigated the relationship between vegetation anomalies and internal displacement in Afghanistan using MODIS satellite observations and displacement records. I conducted data processing and spatial analysis using Google Earth Engine and Python and developed an interactive map to communicate the findings, including their limitations.",
     "results": "The original 2021 analysis reported r=0.014 and p=0.94, giving no evidence of a provincial correlation in that comparison. The map makes missing joined observations explicit for Herat and Helmand and preserves genuine zero values.",
     "limits": "Arrival counts combine displacement causes and describe destinations. Provincial NDVI averages cannot establish causation or reconstruct routes. Original inputs and the Earth Engine export script are missing. Further work should recover the workflow and review differing survey dates and arrival-count definitions.",
     "stats": [
@@ -202,14 +226,16 @@
       ]
     ],
     "metricNote": "Historical provincial comparison, not a new analysis of the corrected missing-data representation.",
-    "creditLine": "Shared project work involving Hafizullah Sarwary. Data: NASA/USGS MODIS, IOM DTM Afghanistan and geoBoundaries.",
+    "creditLine": "Author: Hafizullah Sarwary. Independent research. Data: NASA/USGS MODIS, IOM DTM Afghanistan and geoBoundaries.",
     "sources": [
       [
         "Project methods and limitations",
         "https://github.com/hafizsarwary/afghanistan-drought-displacement-map#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Independent research",
+    "collaborative": false
   },
   {
     "id": "geocleanr",
@@ -230,18 +256,21 @@
     "note": "Shared development of an educational coordinate-quality tool. Uncertain values remain visible.",
     "focus": "How can coordinate tables be checked and cleaned while keeping uncertain locations visible and making every change reviewable?",
     "data": "The Python package reads CSV or NDJSON latitude/longitude records, checks missing, non-numeric and out-of-range values, and converts common coordinate strings. Optional repair heuristics are explicit, and fixed exports include a record-level audit.",
-    "contribution": "With the team, I worked on coordinate checks, implementation, examples, testing and documentation. We discussed how to make changes explicit and keep uncertain values visible.",
+    "contribution": "I led the project team and contributed to developing a Python package for coordinate data validation, correction and reporting. My responsibilities included team coordination, implementation, testing and documentation, with a particular focus on making data corrections transparent and reviewable.",
     "results": "The repository provides a Python API, command-line tool, validation reports and audited exports. Unusable coordinates remain unresolved by default. Examples and automated tests support review of behaviour; no production benchmark or measured time saving is reported.",
     "limits": "Valid coordinate bounds do not prove a location is correct. The package does not infer a CRS, reproject data or repair polygon geometry. Further work could add study-area checks and broader real-data examples while retaining explicit, auditable changes.",
     "stats": [],
-    "creditLine": "Shared project work involving Hafizullah Sarwary. Educational Python package, MIT licence.",
+    "creditLine": "Team leader and contributor: Hafizullah Sarwary. Collaborative software development. Educational Python package, MIT licence.",
     "sources": [
       [
         "Project methods and limitations",
         "https://github.com/hafizsarwary/GeoCleanr#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Collaborative software development",
+    "collaborative": true,
+    "role": "Team leader and contributor"
   },
   {
     "id": "evspot",
@@ -259,10 +288,10 @@
     "credit": "Milan · NASA / USGS Landsat 8",
     "url": "https://evspot-milan.streamlit.app/",
     "repo": "EVspot",
-    "note": "Shared exploratory project. Relative scores are not an assessment of technical or commercial feasibility.",
+    "note": "Independent exploratory project. Relative scores are not an assessment of technical or commercial feasibility.",
     "focus": "How do retail proximity and gaps between mapped charging sites change the relative suitability of possible EV charging locations in Milan?",
     "data": "OSMnx retrieves OpenStreetMap charging and retail features. A 500 m grid covers the retail-feature bounding box. Straight-line distances in EPSG:32632 are scaled and combined using adjustable weights in a Streamlit application.",
-    "contribution": "I worked with the team on the suitability approach, spatial processing, application development and interpretation. We discussed the indicator choices and explored how the weights changed the map.",
+    "contribution": "I independently designed and developed an interactive spatial decision-support application for exploring potential electric vehicle charging locations in Milan. I combined OpenStreetMap data, spatial processing and adjustable suitability criteria to allow users to explore different site-selection scenarios.",
     "results": "The application produces a relative suitability surface that changes with the selected weights and can be exported as GeoJSON. Counts depend on the OSM extract. The prototype demonstrates interactive scenario exploration, without an independently evaluated site-selection result.",
     "limits": "Distance is a proxy for demand and supply gaps. Grid capacity, land ownership, traffic, cost and charger availability are absent. Future work should archive source extracts, clip a documented study boundary and assess candidate sites using independent evidence.",
     "stats": [
@@ -271,14 +300,16 @@
         "Exploratory grid spacing"
       ]
     ],
-    "creditLine": "Shared project work involving Hafizullah Sarwary. Data: OpenStreetMap contributors, ODbL.",
+    "creditLine": "Author: Hafizullah Sarwary. Independent project. Data: OpenStreetMap contributors, ODbL.",
     "sources": [
       [
         "Project methods and limitations",
         "https://github.com/hafizsarwary/EVspot#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Independent project",
+    "collaborative": false
   },
   {
     "id": "airview",
@@ -299,7 +330,7 @@
     "note": "Shared team development and coordination. The live demo uses a partial historical snapshot and does not provide a current regional feed.",
     "focus": "How can archived air-quality observations be made easier to explore by station, time period and location across Lombardy?",
     "data": "The course archive combines monitoring observations with station metadata. The original application uses Streamlit, Flask and PostgreSQL. The read-only web demo aggregates included NO2 readings into daily and monthly summaries, retaining hourly records for downloads.",
-    "contribution": "I shared data work, application development, testing and documentation with the course team and helped coordinate our discussions. We developed and reviewed the application together.",
+    "contribution": "I proposed the original project idea and contributed to the collaborative development of an air-quality dashboard for Lombardy. My work included data processing, application development, visualisation, testing, documentation and team coordination.",
     "results": "The public archive explorer covers 1,048,575 observation rows from 18 NO2 stations, dated 1 January 2018 to 1 January 2025. It provides station maps, date filters, charts and CSV downloads. Negative and missing readings are excluded from summaries; zero is retained.",
     "limits": "The archive is partial, has not been independently validated and is not a live regional feed. Timezone metadata was not supplied. Further work should document source preparation, improve coverage checks and distinguish verified sensor ingestion from the historical demo.",
     "stats": [
@@ -313,14 +344,17 @@
       ]
     ],
     "metricNote": "Partial source archive: 1 January 2018 to 1 January 2025. These are coverage figures, not performance metrics.",
-    "creditLine": "Team course project involving Hafizullah Sarwary. Data: ARPA Lombardia / Regione Lombardia, CC0 1.0.",
+    "creditLine": "Project initiator and team contributor: Hafizullah Sarwary. Collaborative software development. Data: ARPA Lombardia / Regione Lombardia, CC0 1.0.",
     "sources": [
       [
         "Project methods and limitations",
         "https://github.com/hafizsarwary/AirView#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Collaborative software development",
+    "collaborative": true,
+    "role": "Project initiator and team contributor"
   },
   {
     "id": "floodlens",
@@ -338,20 +372,23 @@
     "credit": "Forlì · FloodLens project map preview",
     "url": "https://hafizsarwary.github.io/floodlens-italy/",
     "repo": "floodlens-italy",
-    "note": "Shared prototype work. Exposure summaries remain preliminary and the Python workflow is unfinished.",
+    "note": "Independent prototype work. Exposure summaries remain preliminary and the Python workflow is unfinished.",
     "focus": "Which mapped assets intersect the medium-probability flood-hazard area in Forlì, and how can their exposure be inspected geographically?",
     "data": "The project notes identify the ISPRA National Mosaic of Flood Hazard Zones, v5.0 (2020). QGIS and QuickOSM were used to select assets intersecting the clipped hazard area and clip roads. Leaflet displays the supplied layers.",
-    "contribution": "I worked with the team on data preparation, exposure analysis and map development. We discussed the preliminary outputs, their limitations and what still needed checking.",
+    "contribution": "I independently initiated and developed an exploratory flood exposure mapping application, focusing on roads, schools, hospitals and other infrastructure located within flood-hazard zones. My work includes spatial data preparation, exposure analysis and interactive map development. Further validation and development of the analytical workflow are ongoing.",
     "results": "The prototype displays the municipality, hazard area, exposed roads, schools and hospitals. Preliminary QGIS indicators are available, but their counts have not been independently recomputed. The Python analysis workflow is unfinished, and no composite risk score has been implemented.",
     "limits": "Intersection means exposure, not observed flooding or damage. Source GeoPackages, the OSM extraction date and a complete processing record are missing. Next steps are to archive inputs, verify summaries, compare hazard scenarios and complete the Python workflow.",
     "stats": [],
-    "creditLine": "Shared project work involving Hafizullah Sarwary. Data: ISPRA and OpenStreetMap contributors.",
+    "creditLine": "Author: Hafizullah Sarwary. Independent project, under development. Data: ISPRA and OpenStreetMap contributors.",
     "sources": [
       [
         "Project methods and limitations",
         "https://github.com/hafizsarwary/floodlens-italy#readme"
       ]
     ],
-    "extraLinks": []
+    "extraLinks": [],
+    "projectType": "Independent project",
+    "collaborative": false,
+    "status": "Under development"
   }
 ]

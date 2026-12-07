@@ -6,7 +6,7 @@ A portfolio for my geospatial intelligence, Earth observation and AI projects. T
 
 ## Use the page
 
-Each project card first opens a case study covering the question, data and methods, shared contribution, results, limitations and source links. The small eye button previews that project on the page. Previous/next controls cycle through the projects; the pause button controls automatic previews. The Projects menu lists all nine case studies, and About gives a short introduction and contact links.
+Each project card first opens a case study covering the question, data and methods, contribution, results, limitations and source links. The small eye button previews that project on the page. Previous/next controls cycle through the projects; the pause button controls automatic previews. The Projects menu lists all nine case studies, and About presents my career story, timeline, current research and contact links.
 
 On mobile, the introduction sits above a horizontally scrollable card row. Keyboard controls, native dialogs, focus styles and reduced-motion preferences are supported. Automatic previews pause while the cards are being used, while the page has keyboard focus or an open dialog, and when the browser tab is hidden.
 
@@ -35,9 +35,13 @@ Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.
 
 Backgrounds and project previews are compressed for web delivery. The social-sharing image is loaded separately by sharing platforms. Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
 
-## Team work
+## Project authorship
 
-Coursework and research projects are described as shared work. I contribute across analysis and implementation and often help coordinate the team. The portfolio describes contributions as shared work, without claiming exclusive ownership of individual steps. Detailed team credits, methods and limitations are in the linked repositories.
+The case studies distinguish independent projects from collaborative work. Arno, DAQIQ and Soil Indicators describe shared research contributions. GeoCleanr records my role as team leader and contributor; AirView records my role as project initiator and team contributor. Landslide Susceptibility, Afghanistan Drought & Displacement, EVspot and FloodLens are described as independent work.
+
+DAQIQ includes a [Read Master's Thesis](https://hdl.handle.net/10589/258137) button linking to Politecnico di Milano’s official thesis record, alongside the live demonstration, code and processing notebooks.
+
+About contains my career story and a compact timeline, plus The Winter Gap as an independent research project marked Coming soon. The existing homepage composition and nine-project gallery are retained.
 
 ## Image credits
 

@@ -59,8 +59,9 @@ def statistics(p):
 
 
 for p in PROJECTS:
+    contribution_label = 'My contribution · shared work' if p.get('collaborative', True) else 'My contribution'
     sections = [('Research question / problem', 'focus'), ('Data and methodology', 'data'),
-                ('My contribution · shared work', 'contribution'), ('Results and outcomes', 'results'),
+                (contribution_label, 'contribution'), ('Results and outcomes', 'results'),
                 ('Limitations and future improvements', 'limits')]
     text = ''.join(f'<section class="case-section" aria-labelledby="{key}"><h2 id="{key}">{label}</h2><p>{e(p[key])}</p></section>' for label, key in sections)
     links = ([('Live demonstration', p['url'])] if p.get('url') else []) + [('Code and documentation', f"https://github.com/hafizsarwary/{p['repo']}")] + p['extraLinks']
@@ -74,11 +75,19 @@ for p in PROJECTS:
         caption = 'FloodLens dashboard screenshot supplied by Hafizullah Sarwary. Exposure summaries are preliminary and still need independent checks.'
     if p['id'] == 'daqiq':
         caption = 'DAQIQ WebGIS screenshot supplied by Hafizullah Sarwary, showing the suitability map and local SHAP contributions for the selected cell.'
+    project_details = e(p.get('projectType', ''))
+    if p.get('role'):
+        project_details += ' · ' + e(p['role'])
+    if p.get('status'):
+        project_details += ' · ' + e(p['status'])
+    thesis = p.get('thesis')
+    thesis_details = (f'<div class="thesis-record"><p><strong>Master’s thesis:</strong> <cite>{e(thesis["title"])}</cite></p>'
+                      f'<p>{e(thesis["university"])} · {e(thesis["year"])} · Supervisor: {e(thesis["supervisor"])}</p></div>') if thesis else ''
     markup = start(p['title'] + ' | Hafizullah Sarwary', p['focus'], f"projects/{p['id']}.html") + f'''
 <main id="content" class="case-layout"><article class="case-paper">
-<p class="eyebrow">Project case study</p><h1>{e(p['title'])}</h1><p class="case-meta">{e(p['location'])}</p>
+<p class="eyebrow">Project case study</p><h1>{e(p['title'])}</h1><p class="case-meta">{e(p.get('caseLocation', p['location']))}</p><p class="project-ownership">{project_details}</p>
 {statistics(p)}{text}
-<section class="case-section" id="resources" aria-labelledby="resources-title"><h2 id="resources-title">Code, report and demonstration</h2><div class="resource-links">{''.join(external(label, url, 'resource-link') for label, url in links)}</div></section>
+<section class="case-section" id="resources" aria-labelledby="resources-title"><h2 id="resources-title">Code, report and demonstration</h2>{thesis_details}<div class="resource-links">{''.join(external(label, url, 'resource-link') for label, url in links)}</div></section>
 <div class="source-note"><p>{e(p['creditLine'])}</p><p>Sources: {sources}</p></div>
 </article><aside class="case-aside"><figure><img src="../assets/portfolio/{p['thumbnail']}" alt="{e(p['title'])}: project preview" width="600" height="450"><figcaption>{caption}</figcaption></figure><p class="aside-label">At a glance</p><p>{e(p['summary'])}</p><a class="back-link" href="index.html">Browse all projects</a></aside></main>''' + END
     (ROOT / f"projects/{p['id']}.html").write_text(markup + '\n', encoding='utf-8')
