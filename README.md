@@ -45,8 +45,10 @@ Background imagery is from NASA Earth Observatory:
 - [Southern Afghanistan](https://science.nasa.gov/earth/earth-observatory/dust-storm-over-afghanistan-13709/), Terra / MODIS, 17 August 2004. Image courtesy Jacques Descloitres, NASA GSFC.
 - [Milan](https://science.nasa.gov/earth/earth-observatory/milano-cortina-2026/), Landsat 8 / OLI. Image by Lauren Dauphin, NASA Earth Observatory, using USGS data.
 
-These scenes are visual context, separate from the project datasets and results. The Forlì background and the DAQIQ, Afghanistan, LSM and FloodLens previews are captures of the actual project maps. SHUD's terrain preview, the soil chart and package logos come from their existing project materials. Original source figures remain in the project repositories.
+These scenes are visual context, separate from the project datasets and results. The Forlì background and the DAQIQ, Afghanistan, LSM, AirView and FloodLens previews are captures of the actual project maps. SHUD's terrain preview, the soil chart and package logos come from their existing project materials. Original source figures remain in the project repositories.
 
 NASA imagery use follows its [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). The design takes layout inspiration from the supplied reference, with original content and branding.
 
 Contact: sarwary.hafiz@gmail.com · [GitHub](https://github.com/hafizsarwary) · [LinkedIn](https://www.linkedin.com/in/hafizsarwary/)
+
+AirView now links to its read-only GitHub Pages explorer. Project map previews include OpenStreetMap basemaps and the projects’ own overlays; attribution is available in the image credits.
