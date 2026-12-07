@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Geospatial Systems Engineer portfolio projects.">
-<title>Selected Projects | Geospatial Systems Engineer</title>
+<meta name="description" content="Geoinformatics projects by Hafizullah Sarwary: Earth observation, hydrological modelling and spatial analysis.">
+<title>Hafizullah Sarwary | Geoinformatics projects</title>
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,6 +160,8 @@
     color: var(--muted);
   }
 
+  .project-links a { color: var(--accent); text-underline-offset: 4px; }
+
   .contact {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -232,6 +234,7 @@
         <li><a href="#home">Home</a></li>
         <li><a class="active" href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="https://github.com/hafizsarwary">GitHub</a></li>
       </ul>
     </nav>
   </div>
@@ -239,60 +242,92 @@
 
 <main class="container">
   <section class="title-block">
-    <h1>Selected Projects</h1>
-    <p>Systems I&rsquo;ve designed and built across infrastructure, risk, and spatial intelligence.</p>
+    <h1>Hafizullah Sarwary</h1>
+    <p>Geoinformatics engineer working with Earth observation, spatial analysis and environmental modelling. These projects include team coursework and research. In group work, I share analysis and implementation and help coordinate the team.</p>
   </section>
 
   <section id="projects">
-    <div class="what-build">
-      <h2>What I Build</h2>
-      <ul>
-        <li>Geospatial data validation and cleaning automation</li>
-        <li>Landslide susceptibility modelling and mapping</li>
-        <li>Machine learning workflows for urban growth analysis</li>
-        <li>Interactive WebGIS dashboards for environmental intelligence</li>
-      </ul>
-    </div>
-
+    <h2>Selected projects</h2>
     <div class="projects-grid">
-      <article class="project-card">
-        <h3>GeoCleanr - Geospatial Data Cleaning Library</h3>
-        <p class="problem-line">A Python library for automating geometry and CRS validation in spatial datasets.</p>
-        <div class="project-item"><span class="label">Problem</span><p>Geospatial datasets often contain geometry errors and coordinate reference inconsistencies that break analysis workflows.</p></div>
-        <div class="project-item"><span class="label">Data</span><p>Vector datasets (Shapefiles, GeoJSON, PostGIS layers).</p></div>
-        <div class="project-item"><span class="label">System / Pipeline</span><p>Designed and developed a modular Python library to detect, validate, repair, and report geometry and CRS issues using automated checks and spatial validation routines.</p></div>
-        <div class="project-item"><span class="label">Outcome</span><p>Reduced manual preprocessing effort and improved reliability of spatial data pipelines.</p></div>
-        <p class="tech">Tech: Python, GeoPandas, Shapely, PostGIS</p>
+      <article class="project-card" id="daqiq">
+        <h3>DAQIQ ? explainable spatial AI</h3>
+        <p class="problem-line">A Milan caf?-site study comparing AHP scores with Random Forest predictions and SHAP explanations.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Thesis project with Miguel Angel Avila Santos. Shared analysis and implementation; I helped coordinate the work.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The WebGIS and eight processing notebooks are available. Raw inputs and the Colab setup are documented as requirements for a rerun.</p></div>
+        <p class="tech">AHP ? Random Forest ? SHAP ? H3 ? WebGIS</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/DAQIQ">Repository</a> ? <a href="https://hafizsarwary.github.io/DAQIQ/">Open project</a></p>
       </article>
 
-      <article class="project-card">
-        <h3>Landslide Susceptibility WebGIS System</h3>
-        <p class="problem-line">A spatial risk modelling and WebGIS platform for landslide susceptibility analysis.</p>
-        <div class="project-item"><span class="label">Problem</span><p>Infrastructure planning requires spatial identification of high-risk landslide zones.</p></div>
-        <div class="project-item"><span class="label">Data</span><p>Terrain data (DEM), geological layers, land use, slope, environmental factors.</p></div>
-        <div class="project-item"><span class="label">System / Pipeline</span><p>Built a spatial modelling workflow to generate susceptibility maps and deployed results through a WebGIS interface using GeoServer and web layers.</p></div>
-        <div class="project-item"><span class="label">Outcome</span><p>Delivered interactive spatial risk visualization for decision support.</p></div>
-        <p class="tech">Tech: QGIS, GeoServer, Python, WebGIS, Raster Analysis</p>
+      <article class="project-card" id="shud-eo-flood-assessment-arno">
+        <h3>Arno flood assessment</h3>
+        <p class="problem-line">A team course project combining SHUD hydrological modelling with spatial and satellite inputs for the March 2025 Florence flood.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>My part was preparing spatial and satellite input data and writing documentation. Team of five students, Politecnico di Milano.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The project simulated flood conditions and demonstrated feasibility. Validation was preliminary.</p></div>
+        <p class="tech">SHUD ? Hydrology ? Earth observation</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/SHUD-EO-flood-assessment-Arno">Repository</a> ? <a href="https://hafizsarwary.github.io/SHUD-EO-flood-assessment-Arno/">Open project</a></p>
       </article>
 
-      <article class="project-card">
-        <h3>Urban Growth ML System (Kabul 2001-2024)</h3>
-        <p class="problem-line">A machine learning workflow for detecting urban growth patterns from satellite imagery.</p>
-        <div class="project-item"><span class="label">Problem</span><p>Rapid urban expansion required structured spatial analysis of land-use change over time.</p></div>
-        <div class="project-item"><span class="label">Data</span><p>Multi-temporal satellite imagery, NDVI/NDWI indices, urban classification layers.</p></div>
-        <div class="project-item"><span class="label">System / Pipeline</span><p>Designed an ML-based classification workflow to process satellite imagery and quantify urban expansion trends over two decades.</p></div>
-        <div class="project-item"><span class="label">Outcome</span><p>Generated spatial growth maps and quantified land-use transformation patterns.</p></div>
-        <p class="tech">Tech: Python, QGIS, Google Earth Engine, Scikit-learn</p>
+      <article class="project-card" id="soiltexture-classification">
+        <h3>Soil texture indicators</h3>
+        <p class="problem-line">An exploratory comparison of Sentinel-2 and Landsat-9 features for binary clay and sand indicators in Semnan Province, Iran.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>With Ali Moeinkhah; shared analysis and implementation. Supervision: Prof. Fugini and Prof. Venuti.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The repository contains scripts, reference tables and historical outputs. Evaluation limitations and recent code corrections are documented.</p></div>
+        <p class="tech">Remote sensing ? Random Forest ? SVM ? Raster processing</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/SoilTexture-Classification">Repository</a></p>
       </article>
 
-      <article class="project-card">
-        <h3>SE4G - Environmental Intelligence Dashboard</h3>
-        <p class="problem-line">An interactive WebGIS dashboard for air quality monitoring and environmental data visualization.</p>
-        <div class="project-item"><span class="label">Problem</span><p>Air quality data lacked structured visualization and accessible analytics for users.</p></div>
-        <div class="project-item"><span class="label">Data</span><p>Real-time environmental sensor data and statistical datasets.</p></div>
-        <div class="project-item"><span class="label">System / Pipeline</span><p>Developed an interactive dashboard integrating spatial visualization, data filtering, and role-based access control.</p></div>
-        <div class="project-item"><span class="label">Outcome</span><p>Enabled structured environmental monitoring and decision support.</p></div>
-        <p class="tech">Tech: WebGIS, Python, GIS Analysis, Data Visualization</p>
+      <article class="project-card" id="lsm">
+        <h3>Landslide susceptibility WebGIS</h3>
+        <p class="problem-line">A course project presenting susceptibility rasters and population exposure summaries for Ticino.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Group 20, Politecnico di Milano. Shared analysis and implementation; I helped coordinate the work.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The browser map serves local raster overlays. The modelling record still needs a fuller account of training data and independent evaluation.</p></div>
+        <p class="tech">QGIS ? Dzetsaka ? OpenLayers</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/LSM">Repository</a> ? <a href="https://hafizsarwary.github.io/LSM/">Open project</a></p>
+      </article>
+
+      <article class="project-card" id="afghanistan-drought-displacement-map">
+        <h3>Afghanistan vegetation and displacement</h3>
+        <p class="problem-line">A map comparing provincial MODIS vegetation anomalies with recorded IDP arrivals from 2020 to 2022.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Project materials and implementation are available in the linked repository.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The comparison does not establish drought as a cause of displacement. Missing observations and survey limitations are shown explicitly.</p></div>
+        <p class="tech">Google Earth Engine ? Python ? Leaflet</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/afghanistan-drought-displacement-map">Repository</a> ? <a href="https://hafizsarwary.github.io/afghanistan-drought-displacement-map/">Open project</a></p>
+      </article>
+
+      <article class="project-card" id="geocleanr">
+        <h3>GeoCleanr</h3>
+        <p class="problem-line">An educational Python package for checking latitude and longitude columns in tabular data.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Project materials and implementation are available in the linked repository.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The package reports coordinate issues and exports an audit trail. It does not repair polygon geometry or infer coordinate reference systems.</p></div>
+        <p class="tech">Python ? CLI ? Data quality ? Tests</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/GeoCleanr">Repository</a></p>
+      </article>
+
+      <article class="project-card" id="evspot">
+        <h3>EVspot Milan</h3>
+        <p class="problem-line">An exploratory charging-site suitability map combining retail proximity and distance from mapped charging sites.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Project materials and implementation are available in the linked repository.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>Distances are straight-line measures. The relative score is a planning prototype, without an independent site-selection evaluation.</p></div>
+        <p class="tech">OpenStreetMap ? GeoPandas ? Streamlit</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/EVspot">Repository</a> ? <a href="https://evspot-milan.streamlit.app/">Open project</a></p>
+      </article>
+
+      <article class="project-card" id="airview">
+        <h3>AirView Lombardia</h3>
+        <p class="problem-line">A course application for exploring imported air-quality measurements through a map and charts.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Shared team development and implementation; I helped coordinate the work.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>A Streamlit dashboard, Flask API and PostgreSQL database. The source CSVs and full data-preparation record are still needed for a complete rerun.</p></div>
+        <p class="tech">Flask ? Streamlit ? PostgreSQL</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/AirView">Repository</a></p>
+      </article>
+
+      <article class="project-card" id="floodlens-italy">
+        <h3>FloodLens Italy</h3>
+        <p class="problem-line">A work-in-progress map of assets intersecting the medium-probability flood-hazard area in Forl?.</p>
+        <div class="project-item"><span class="label">Work and credits</span><p>Project materials and implementation are available in the linked repository.</p></div>
+        <div class="project-item"><span class="label">Current scope</span><p>The web map is available. The Python analysis workflow is unfinished, and the reported exposure counts need further checks.</p></div>
+        <p class="tech">QGIS ? Leaflet ? Flood exposure</p>
+        <p class="project-links"><a href="https://github.com/hafizsarwary/floodlens-italy">Repository</a> ? <a href="https://hafizsarwary.github.io/floodlens-italy/">Open project</a></p>
       </article>
     </div>
   </section>
