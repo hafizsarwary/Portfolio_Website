@@ -72,6 +72,8 @@ for p in PROJECTS:
         caption = 'EVspot dashboard screenshot supplied by Hafizullah Sarwary. Counts reflect this snapshot and can change with the data and settings.'
     if p['id'] == 'floodlens':
         caption = 'FloodLens dashboard screenshot supplied by Hafizullah Sarwary. Exposure summaries are preliminary and still need independent checks.'
+    if p['id'] == 'daqiq':
+        caption = 'DAQIQ WebGIS screenshot supplied by Hafizullah Sarwary, showing the suitability map and local SHAP contributions for the selected cell.'
     markup = start(p['title'] + ' | Hafizullah Sarwary', p['focus'], f"projects/{p['id']}.html") + f'''
 <main id="content" class="case-layout"><article class="case-paper">
 <p class="eyebrow">Project case study</p><h1>{e(p['title'])}</h1><p class="case-meta">{e(p['location'])}</p>

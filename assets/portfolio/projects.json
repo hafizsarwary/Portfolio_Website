@@ -52,7 +52,7 @@
     "summary": "A café-site study comparing expert-weighted AHP scores with Random Forest predictions. SHAP helps examine the factors behind the model’s choices.",
     "method": "AHP · Random Forest · SHAP · H3",
     "type": "Live WebGIS",
-    "thumbnail": "daqiq-card.webp",
+    "thumbnail": "daqiq-dashboard.webp",
     "background": "milan.webp",
     "credit": "Milan · NASA / USGS Landsat 8",
     "url": "https://hafizsarwary.github.io/DAQIQ/",
