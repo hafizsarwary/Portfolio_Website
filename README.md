@@ -31,9 +31,9 @@ Open `http://localhost:8000`. GitHub Pages serves the main branch's root folder.
 - `assets/portfolio/showcase.js`: carousel and dialog behaviour.
 - `assets/portfolio/`: compressed background images, project previews and the personal monogram.
 
-Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The carousel adds previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. EVspot uses the supplied dashboard screenshot, saved as lossless WebP without changing its pixels. The displayed counts belong to that snapshot.
+Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The carousel adds previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. EVspot and FloodLens use the supplied dashboard screenshots, saved as lossless WebP without changing their pixels. Displayed counts belong to those snapshots.
 
-The new page assets are approximately 4.6 MB, including the background scenes and project previews (excluding the separate social-sharing image). Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
+Backgrounds and project previews are compressed for web delivery. The social-sharing image is loaded separately by sharing platforms. Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
 
 ## Team work
 

@@ -70,6 +70,8 @@ for p in PROJECTS:
         caption = 'Terrain render from the project materials. This preview is separate from the reported flood-depth simulations.'
     if p['id'] == 'evspot':
         caption = 'EVspot dashboard screenshot supplied by Hafizullah Sarwary. Counts reflect this snapshot and can change with the data and settings.'
+    if p['id'] == 'floodlens':
+        caption = 'FloodLens dashboard screenshot supplied by Hafizullah Sarwary. Exposure summaries are preliminary and still need independent checks.'
     markup = start(p['title'] + ' | Hafizullah Sarwary', p['focus'], f"projects/{p['id']}.html") + f'''
 <main id="content" class="case-layout"><article class="case-paper">
 <p class="eyebrow">Project case study</p><h1>{e(p['title'])}</h1><p class="case-meta">{e(p['location'])}</p>
