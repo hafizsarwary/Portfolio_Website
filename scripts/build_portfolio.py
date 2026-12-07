@@ -10,6 +10,17 @@ PROJECTS = json.loads((ROOT / 'assets/portfolio/projects.json').read_text(encodi
 e = html.escape
 
 
+def site_header(active, prefix='../'):
+    items = [('home', 'Home', ''), ('projects', 'Projects', 'projects/'),
+             ('entrepreneurship', 'Entrepreneurship', 'entrepreneurship/'),
+             ('about', 'About', 'about/'), ('contact', 'Contact', 'contact/')]
+    links = ''.join(f'<a href="{prefix + destination if destination else prefix or "./"}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>' for key, label, destination in items)
+    return f'''<header class="site-header"><div class="header-inner">
+<a class="identity" href="{prefix or './'}" aria-label="Hafizullah Sarwary, home"><img src="{prefix}favicon.svg?v=hs1" width="44" height="44" alt=""><span><strong>Hafizullah Sarwary</strong><small>Geoinformatics engineer</small></span></a>
+<nav class="site-nav" aria-label="Main navigation">{links}</nav>
+</div></header>'''
+
+
 def metadata(title, description, path=''):
     url = BASE + path
     image = BASE + 'assets/portfolio/share-preview.png'
@@ -37,12 +48,12 @@ def start(title, description, path):
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=hs1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/portfolio/case-studies.css"></head><body>
+<link rel="stylesheet" href="../assets/portfolio/case-studies.css"><link rel="stylesheet" href="../assets/portfolio/site.css"></head><body><div class="site-shell">
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="case-header"><a class="identity" href="../"><img src="../favicon.svg?v=hs1" width="40" height="40" alt=""><span>Hafizullah Sarwary<small>Geoinformatics engineer</small></span></a><nav aria-label="Main navigation"><a href="index.html">All projects</a><a href="../contact/">Contact</a></nav></header>'''
+{site_header('projects')}'''
 
 
-END = '''<footer class="case-footer"><a href="../">Back to the portfolio</a><p>Geospatial Intelligence. Earth Observation. AI</p></footer></body></html>'''
+END = '''<footer class="case-footer"><a href="../">Back to the portfolio</a><p>Geospatial Intelligence. Earth Observation. AI</p></footer></div></body></html>'''
 
 
 def external(label, url, cls=''):
@@ -121,10 +132,24 @@ home = re.sub(r'<noscript>.*?</noscript>', lambda m: fallback, home, flags=re.S)
 data = json.dumps(PROJECTS, ensure_ascii=False).replace('</', '<\\/')
 home = re.sub(r'<!-- project-data:start -->.*?<!-- project-data:end -->', lambda m: '<!-- project-data:start -->\n<script id="project-data" type="application/json">' + data + '</script>\n<!-- project-data:end -->', home, flags=re.S)
 (ROOT / 'index.html').write_text(home, encoding='utf-8')
+# Every standalone page and Home share the same header and link order.
+for filename, active, prefix in [('index.html', 'home', ''),
+                                  ('entrepreneurship/index.html', 'entrepreneurship', '../'),
+                                  ('about/index.html', 'about', '../'),
+                                  ('contact/index.html', 'contact', '../')]:
+    page_path = ROOT / filename
+    page = page_path.read_text(encoding='utf-8')
+    page = re.sub(r'<!-- site-header:start -->.*?<!-- site-header:end -->', lambda m: '<!-- site-header:start -->\n' + site_header(active, prefix) + '\n<!-- site-header:end -->', page, flags=re.S)
+    if active == 'about':
+        about_meta = metadata('About | Hafizullah Sarwary', 'Hafizullah Sarwary’s career journey, experience, education and research interests.', 'about/')
+        page = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', lambda m: '<!-- sharing:start -->\n' + about_meta + '\n<!-- sharing:end -->', page, flags=re.S)
+    page_path.write_text(page, encoding='utf-8')
 # Keep the standalone business page discoverable without changing the technical gallery.
 urls = [BASE, BASE + 'projects/'] + [BASE + f'projects/{p["id"]}.html' for p in PROJECTS]
 if (ROOT / 'entrepreneurship/index.html').is_file():
     urls.append(BASE + 'entrepreneurship/')
+if (ROOT / 'about/index.html').is_file():
+    urls.append(BASE + 'about/')
 contact_path = ROOT / 'contact/index.html'
 if contact_path.is_file():
     urls.append(BASE + 'contact/')

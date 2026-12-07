@@ -1,0 +1,133 @@
+/* Shared frame, navigation and palette for every portfolio page. */
+:root {
+  color-scheme: dark;
+  --bg: #10211d;
+  --panel: #172e28;
+  --ink: #f8f7f0;
+  --muted: #c4cfc5;
+  --gold: #edc873;
+  --green: #edc873;
+  --line: #ffffff26;
+  --sans: 'Manrope','Segoe UI',sans-serif;
+  --display: 'Barlow Condensed','Arial Narrow',sans-serif;
+}
+*,*::before,*::after {box-sizing:border-box}
+html {scroll-padding-top:116px}
+body {margin:0;padding:24px;background:#d8dcd7;color:var(--ink);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+.site-shell,body>.shell {max-width:1800px;min-height:calc(100svh - 48px);margin:0 auto;background:var(--bg);border-top:2px solid var(--gold);box-shadow:0 24px 44px -22px #12211cc0;overflow:visible;display:flex;flex-direction:column}
+.site-inner {width:91.4%;max-width:1390px;margin-inline:auto}
+body .site-header {position:sticky;top:0;z-index:50;display:block;flex:none;width:100%;margin:0;padding:0;border-bottom:1px solid var(--line);background:#10211df5;backdrop-filter:blur(12px)}
+body .site-header .header-inner {display:flex;align-items:center;justify-content:space-between;gap:24px;width:91.4%;max-width:1390px;min-height:100px;margin:0 auto;padding:22px 0}
+body .site-header .identity {display:flex;align-items:center;gap:12px;min-width:0;margin:0;padding:0;text-decoration:none;color:var(--ink);line-height:1.5}
+body .site-header .identity img {display:block;width:44px;height:44px;flex-shrink:0;border-radius:4px}
+body .site-header .identity strong {display:block;font:600 16px/1.5 var(--sans);letter-spacing:.015em}
+body .site-header .identity small {display:block;margin-top:4px;font:400 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+body .site-header .site-nav {display:flex;align-items:center;flex-wrap:wrap;gap:0 28px;margin:0;padding:0}
+body .site-header .site-nav a {display:flex;align-items:center;min-height:44px;margin:0;padding:8px 0;color:var(--ink);font:500 14px/1.5 var(--sans);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent}
+body .site-header .site-nav a:hover,body .site-header .site-nav a[aria-current=page] {color:var(--gold)}
+body .site-header .site-nav a[aria-current=page] {border-bottom-color:var(--gold)}
+body .site-header a:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.site-skip,.skip-link,.skip {position:fixed;top:-100px;left:28px;z-index:100;padding:10px 14px;background:var(--bg);color:var(--ink)}
+.site-skip:focus,.skip-link:focus,.skip:focus {top:8px}
+
+/* Home keeps its satellite scene, cards and manual controls. */
+.home-shell {height:calc(100svh - 48px);min-height:720px}
+.site-shell>.showcase {width:100%;height:auto;min-height:0;flex:1;border:0;box-shadow:none}
+.showcase .card-copy h3 {font-size:clamp(20px,1.65vw,28px)}
+.credits-dialog {background:var(--panel);color:var(--ink);border-color:var(--line)}
+.credits-dialog a {color:var(--gold)}
+.credits-dialog .dialog-eyebrow,.credits-dialog .small-note,.credits-dialog .credits-list span {color:var(--muted)}
+.credits-dialog .close-button {color:var(--ink);border-color:var(--line)}
+.credits-dialog .close-button:hover {background:#ffffff10}
+.credits-dialog .credits-list li {border-color:var(--line)}
+
+/* The project directory and case studies use the same dark panels as the other pages. */
+.directory {width:91.4%;max-width:1390px;margin:48px auto 64px;padding:0}
+.directory>h1 {font:500 clamp(54px,7vw,104px)/1 var(--display);text-transform:uppercase}
+.directory .eyebrow,.case-paper>.eyebrow {color:var(--gold)}
+.directory-card,.case-paper {background:var(--panel);border-color:var(--line);border-radius:10px}
+.directory-card h2 a,.directory-card .read-link {color:var(--ink)}
+.directory-card p:not(.eyebrow),.directory-card .eyebrow {color:var(--muted)}
+.directory-card .read-link:hover,.directory-card h2 a:hover {color:var(--gold)}
+.case-layout {width:91.4%;max-width:1390px;margin:48px auto 64px;padding:0;gap:36px}
+.case-paper h1 {font:500 clamp(40px,4.5vw,68px)/1.08 var(--display);text-transform:uppercase;color:var(--ink)}
+.case-stats dt {font-family:var(--display);font-size:36px;color:var(--gold)}
+.resource-link {background:transparent;color:var(--ink);border-color:#edc87380;min-height:44px}
+.resource-link:hover {background:#ffffff10;color:var(--gold)}
+.case-aside img {background:#fff}
+.case-footer,.shared-footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;width:91.4%;max-width:1390px;margin:0 auto;padding:20px 0 25px;border-top:1px solid var(--line);color:var(--muted);font:400 12px/1.8 var(--sans)}
+.case-footer a,.shared-footer a {color:inherit}
+.case-footer a:hover,.shared-footer a:hover {color:var(--gold)}
+.case-footer p,.shared-footer p {margin:0}
+
+/* The existing About content now has a permanent, readable page. */
+.about-page {margin-block:48px 64px}
+.about-card {max-width:960px;margin:0 auto;padding:38px;background:var(--panel);border:1px solid var(--line);border-radius:10px;line-height:1.85}
+.about-card a {color:var(--gold);text-underline-offset:4px}
+.about-card a:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.about-card .eyebrow {margin:0 0 24px;color:var(--gold);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.about-layout {display:flex;align-items:center;gap:24px;margin-bottom:28px}
+.about-layout>div {min-width:0}
+.about-layout img {display:block;width:120px;height:140px;object-fit:cover;border-radius:8px}
+.about-layout h1 {margin:0;font:500 clamp(44px,5.5vw,68px)/1.05 var(--display);text-transform:uppercase;color:var(--ink)}
+.about-role {margin:12px 0 0;color:var(--muted);font-size:14px}
+.about-tagline {margin:0 0 20px;font-size:22px;line-height:1.4;font-weight:600;color:var(--gold)}
+.about-journey p {margin:0}
+.about-journey p+p {margin-top:18px}
+.about-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:30px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.about-stats dt {font:600 36px/1.2 var(--display);color:var(--gold)}
+.about-stats dd {margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+.career-section,.research-next {margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.career-section h3,.research-next h3 {margin:0 0 18px;font-size:21px;line-height:1.45;color:var(--ink)}
+.career-timeline {list-style:none;padding:0;margin:0}
+.career-timeline li {display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;padding:15px 0;border-bottom:1px solid var(--line)}
+.career-timeline li:last-child {border-bottom:0;padding-bottom:0}
+.career-date {font-size:14px;font-weight:600;color:var(--gold)}
+.career-timeline h4 {margin:0;font-size:16px;font-weight:600;line-height:1.6}
+.career-timeline h4 span {font-size:14px;font-weight:400}
+.career-timeline p {margin:5px 0 0;font-size:14px;color:var(--muted)}
+.research-next .dialog-eyebrow {margin:0 0 10px;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.research-next>p:last-child {margin:0}
+.about-links {display:flex;flex-wrap:wrap;gap:24px;margin-top:28px;font-size:14px;font-weight:600}
+
+@media(max-width:1000px){
+  .case-layout{gap:24px}
+}
+@media(max-width:900px){
+  html{scroll-padding-top:170px}
+  body .site-header .header-inner{flex-wrap:wrap;row-gap:10px;padding-block:19px;width:88%}
+  body .site-header .site-nav{width:100%;column-gap:24px}
+}
+@media(max-width:800px){
+  body{padding:0}
+  .site-shell,body>.shell{min-height:100svh;box-shadow:none}
+  .home-shell{height:auto}
+  .site-inner,.directory,.case-layout,.case-footer,.shared-footer{width:88%}
+  .site-shell>.showcase{height:auto;min-height:0}
+  .showcase .card-copy h3{font-size:19px}
+  body .site-header .identity img{width:38px;height:38px}
+  body .site-header .identity strong{font-size:15px}
+  body .site-header .identity small{font-size:10px}
+  .directory,.case-layout,.about-page{margin-block:32px 42px}
+  .about-card{padding:28px 22px}
+  .about-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-layout{gap:18px}
+  .about-layout img{width:90px;height:115px}
+  .about-layout h1{font-size:40px}
+  .about-role{font-size:13px}
+  .case-footer,.shared-footer{align-items:flex-start}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:200px}
+  body .site-header .site-nav{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:18px;row-gap:0}
+  body .site-header .site-nav a{width:max-content;font-size:14px}
+  .career-timeline li{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:380px){
+  .about-layout{gap:14px}
+  .about-layout img{width:76px;height:100px}
+  .about-layout h1{font-size:28px}
+  .showcase .card-copy h3{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{body{padding:0;background:#fff;color:#111}.site-header{position:static!important}.site-nav{display:none!important}.site-shell,body>.shell{box-shadow:none}.about-card,.case-paper{background:#fff;color:#111}}
