@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAQIQ — Explainable Spatial AI | Hafizullah Sarwary</title>
+<link rel="canonical" href="https://hafizsarwary.github.io/Portfolio_Website/projects/daqiq.html">
+<meta name="description" content="Do expert-weighted decisions and machine-learning predictions identify the same café locations in Milan, and do they agree on why those places are suitable?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hafizullah Sarwary">
+<meta property="og:title" content="DAQIQ — Explainable Spatial AI | Hafizullah Sarwary">
+<meta property="og:description" content="Do expert-weighted decisions and machine-learning predictions identify the same café locations in Milan, and do they agree on why those places are suitable?">
+<meta property="og:url" content="https://hafizsarwary.github.io/Portfolio_Website/projects/daqiq.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://hafizsarwary.github.io/Portfolio_Website/assets/portfolio/share-preview.png">
+<meta property="og:image:secure_url" content="https://hafizsarwary.github.io/Portfolio_Website/assets/portfolio/share-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hafizullah Sarwary — Geospatial Intelligence, Earth Observation and AI. Project map previews.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DAQIQ — Explainable Spatial AI | Hafizullah Sarwary">
+<meta name="twitter:description" content="Do expert-weighted decisions and machine-learning predictions identify the same café locations in Milan, and do they agree on why those places are suitable?">
+<meta name="twitter:image" content="https://hafizsarwary.github.io/Portfolio_Website/assets/portfolio/share-preview.png">
+<meta name="twitter:image:alt" content="Hafizullah Sarwary — geoinformatics project portfolio">
+<meta name="theme-color" content="#10211d">
+<link rel="icon" href="../favicon.svg?v=hs1" type="image/svg+xml">
+<link rel="icon" href="../favicon.png?v=hs1" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=hs1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portfolio/case-studies.css"></head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="case-header"><a class="identity" href="../"><img src="../favicon.svg?v=hs1" width="40" height="40" alt=""><span>Hafizullah Sarwary<small>Geoinformatics engineer</small></span></a><nav aria-label="Main navigation"><a href="index.html">All projects</a><a href="mailto:sarwary.hafiz@gmail.com">Contact</a></nav></header>
+<main id="content" class="case-layout"><article class="case-paper">
+<p class="eyebrow">Project case study</p><h1>DAQIQ — Explainable Spatial AI</h1><p class="case-meta">Master’s thesis · Politecnico di Milano · 2025–2026</p>
+<dl class="case-stats"><div><dt>1,743</dt><dd>Candidate grid cells</dd></div><div><dt>13</dt><dd>Spatial RF features</dd></div><div><dt>0.9462</dt><dd>Reported spatial CV AUC</dd></div></dl><p class="metric-note">AUC: 5-fold StratifiedGroupKFold on the natural-distribution training set; H3 resolution-7 spatial groups. Reported standard deviation: ± 0.0211. This is separate from the held-out validation result.</p><section class="case-section" aria-labelledby="focus"><h2 id="focus">Research question / problem</h2><p>Do expert-weighted decisions and machine-learning predictions identify the same café locations in Milan, and do they agree on why those places are suitable?</p></section><section class="case-section" aria-labelledby="data"><h2 id="data">Data and methodology</h2><p>OpenStreetMap, Urban Atlas 2021, ISTAT 2021 population and VIIRS 2024 night lights were harmonised on an H3 resolution-9 grid. AHP scores were compared with Random Forest predictions, using SHAP to examine differences in feature importance.</p></section><section class="case-section" aria-labelledby="contribution"><h2 id="contribution">My contribution · shared work</h2><p>A collaborative thesis with Miguel Angel Avila Santos. We worked together on data preparation, spatial analysis, modelling, explainability, interpretation and WebGIS development. I also helped coordinate the work and our discussions.</p></section><section class="case-section" aria-labelledby="results"><h2 id="results">Results and outcomes</h2><p>The study covered 1,743 candidate cells, with 971 retained after land-use filtering, and used 13 Random Forest features. Reported spatially grouped cross-validation AUC was 0.9462 ± 0.0211. Feature rankings did not show statistically meaningful AHP–SHAP agreement; the methods represent different decision perspectives.</p></section><section class="case-section" aria-labelledby="limits"><h2 id="limits">Limitations and future improvements</h2><p>The target is mapped café co-presence, not profitability or survival. OSM completeness, a single-analyst AHP prior and café-density circularity affect interpretation. H3 grouping provides partial spatial separation. Future work should test other cities, independent business outcomes and richer demand and cost data.</p></section>
+<section class="case-section" id="resources" aria-labelledby="resources-title"><h2 id="resources-title">Code, report and demonstration</h2><div class="resource-links"><a class="resource-link" href="https://hafizsarwary.github.io/DAQIQ/">Live demonstration</a><a class="resource-link" href="https://github.com/hafizsarwary/DAQIQ">Code and documentation</a><a class="resource-link" href="https://github.com/hafizsarwary/DAQIQ/tree/main/pipeline">Processing notebooks</a></div></section>
+<div class="source-note"><p>Authors: Miguel Angel Avila Santos and Hafizullah Sarwary. Politecnico di Milano, AY 2025–2026.</p><p>Sources: <a class="" href="https://github.com/hafizsarwary/DAQIQ#readme">Research summary and results</a> · <a class="" href="https://github.com/hafizsarwary/DAQIQ/blob/main/data/phase2/gold_webgis_summary.json">Published metrics</a> · <a class="" href="https://github.com/hafizsarwary/DAQIQ/blob/main/pipeline/gold/06_Random_Forest_Training_and_Validation.ipynb">Validation notebook</a></p></div>
+</article><aside class="case-aside"><figure><img src="../assets/portfolio/daqiq-card.webp" alt="DAQIQ — Explainable Spatial AI: project preview" width="600" height="450"><figcaption>Project preview. Original figures and data are available through the project links.</figcaption></figure><p class="aside-label">At a glance</p><p>A café-site study comparing expert-weighted AHP scores with Random Forest predictions. SHAP helps examine the factors behind the model’s choices.</p><a class="back-link" href="index.html">Browse all projects</a></aside></main><footer class="case-footer"><a href="../">Back to the portfolio</a><p>Geospatial Intelligence. Earth Observation. AI</p></footer></body></html>

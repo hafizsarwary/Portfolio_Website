@@ -1329,3 +1329,15 @@ h1:focus {
   font-size: 14px;
   line-height: 1.6;
 }
+
+/* Static cards and case studies remain usable before JavaScript loads. */
+.preview-button,.carousel-controls,button[data-open] {display:none}
+html.js .preview-button {display:grid}
+html.js .carousel-controls {display:flex}
+html.js button[data-open] {display:inline-flex}
+.text-button {text-decoration:none}
+.no-script {max-width:1100px;margin:32px auto;border-radius:12px;line-height:1.85}
+.no-script h2 {margin-bottom:20px}
+.no-script article {padding:20px 0;border-top:1px solid #ffffff36}
+.no-script article a {display:inline;margin:0}
+.no-script article p {margin-top:9px;color:#d0d7d0}

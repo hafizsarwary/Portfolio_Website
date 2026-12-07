@@ -1,12 +1,12 @@
 # Hafizullah Sarwary — geoinformatics portfolio
 
-A one-page portfolio for my Earth observation, spatial analysis and environmental modelling projects. The layout pairs a large background with a short project introduction and a horizontal row of project cards.
+A portfolio for my geospatial intelligence, Earth observation and AI projects. The layout pairs a large background with a short project introduction and a horizontal row of project cards.
 
 [Open the portfolio](https://hafizsarwary.github.io/Portfolio_Website/)
 
 ## Use the page
 
-Each project card opens its live website or GitHub repository. The small eye button previews that project on the page. Previous/next controls cycle through the projects; the pause button controls automatic previews. The Projects menu lists all nine projects, and About gives a short introduction and contact links.
+Each project card first opens a case study covering the question, data and methods, shared contribution, results, limitations and source links. The small eye button previews that project on the page. Previous/next controls cycle through the projects; the pause button controls automatic previews. The Projects menu lists all nine case studies, and About gives a short introduction and contact links.
 
 On mobile, the introduction sits above a horizontally scrollable card row. Keyboard controls, native dialogs, focus styles and reduced-motion preferences are supported. Automatic previews pause while the cards are being used, while the page has keyboard focus or an open dialog, and when the browser tab is hidden.
 
@@ -22,18 +22,22 @@ Open `http://localhost:8000`. GitHub Pages serves the main branch's root folder.
 
 ## Edit
 
-- `index.html`: page structure, introduction, dialogs and fallback links.
+- `index.html`: homepage, static project cards, introduction and dialogs.
+- `projects/`: nine standalone case studies and a project directory; readable without JavaScript.
+- `assets/portfolio/projects.json`: project copy, source references and carousel settings.
+- `scripts/build_portfolio.py`: rebuilds the case studies and homepage project links using Python’s standard library.
+- `assets/portfolio/case-studies.css`: shared case-study and project-directory styling.
 - `assets/portfolio/showcase.css`: layout, typography, transitions and mobile styles.
-- `assets/portfolio/showcase.js`: project descriptions, links and carousel behaviour.
-- `assets/portfolio/`: compressed background images, project previews and the original compass mark.
+- `assets/portfolio/showcase.js`: carousel and dialog behaviour.
+- `assets/portfolio/`: compressed background images, project previews and the personal monogram.
 
-Project copy and URLs live in the `projects` array. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. The EVspot card uses a small original charging-station illustration.
+Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The carousel adds previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. The EVspot card uses a small original charging-station illustration.
 
 The new page assets are approximately 4.3 MB, including all background scenes and project previews. Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
 
 ## Team work
 
-Coursework and research projects are described as shared work. I contribute across analysis and implementation and often help coordinate the team. My specific SHUD role was preparing spatial and satellite inputs and writing documentation. Detailed team credits, methods and limitations are in the linked repositories.
+Coursework and research projects are described as shared work. I contribute across analysis and implementation and often help coordinate the team. The portfolio describes contributions as shared work, without claiming exclusive ownership of individual steps. Detailed team credits, methods and limitations are in the linked repositories.
 
 ## Image credits
 
@@ -52,3 +56,9 @@ NASA imagery use follows its [media guidelines](https://www.nasa.gov/nasa-brand-
 Contact: sarwary.hafiz@gmail.com · [GitHub](https://github.com/hafizsarwary) · [LinkedIn](https://www.linkedin.com/in/hafizsarwary/)
 
 AirView now links to its read-only GitHub Pages explorer. Project map previews include OpenStreetMap basemaps and the projects’ own overlays; attribution is available in the image credits.
+
+## Sharing
+
+The homepage, project directory and each case study include canonical URLs, Open Graph metadata and large-image social cards. `assets/portfolio/share-preview.png` is a 1200 × 630 preview using the personal monogram and real project map captures. Platforms may cache an older preview after publication.
+
+Metrics are copied from the linked project sources and labelled with their evaluation context. Projects without documented quantitative results describe their outputs rather than claiming measured performance. DAQIQ’s source notebook uses spatially grouped cross-validation with partial spatial separation. Arno remains a preliminary simulation study.

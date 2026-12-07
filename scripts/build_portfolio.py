@@ -1,0 +1,101 @@
+"""Build static case studies and homepage links. Python standard library only."""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = 'https://hafizsarwary.github.io/Portfolio_Website/'
+PROJECTS = json.loads((ROOT / 'assets/portfolio/projects.json').read_text(encoding='utf-8'))
+e = html.escape
+
+
+def metadata(title, description, path=''):
+    url = BASE + path
+    image = BASE + 'assets/portfolio/share-preview.png'
+    values = [('name', 'description', description), ('property', 'og:type', 'website'),
+              ('property', 'og:site_name', 'Hafizullah Sarwary'), ('property', 'og:title', title),
+              ('property', 'og:description', description), ('property', 'og:url', url),
+              ('property', 'og:locale', 'en_GB'), ('property', 'og:image', image),
+              ('property', 'og:image:secure_url', image), ('property', 'og:image:type', 'image/png'),
+              ('property', 'og:image:width', '1200'), ('property', 'og:image:height', '630'),
+              ('property', 'og:image:alt', 'Hafizullah Sarwary — Geospatial Intelligence, Earth Observation and AI. Project map previews.'),
+              ('name', 'twitter:card', 'summary_large_image'), ('name', 'twitter:title', title),
+              ('name', 'twitter:description', description), ('name', 'twitter:image', image),
+              ('name', 'twitter:image:alt', 'Hafizullah Sarwary — geoinformatics project portfolio')]
+    return f'<title>{e(title)}</title>\n<link rel="canonical" href="{url}">\n' + '\n'.join(
+        f'<meta {attr}="{key}" content="{e(value, quote=True)}">' for attr, key, value in values)
+
+
+def start(title, description, path):
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{metadata(title, description, path)}
+<meta name="theme-color" content="#10211d">
+<link rel="icon" href="../favicon.svg?v=hs1" type="image/svg+xml">
+<link rel="icon" href="../favicon.png?v=hs1" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=hs1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/portfolio/case-studies.css"></head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="case-header"><a class="identity" href="../"><img src="../favicon.svg?v=hs1" width="40" height="40" alt=""><span>Hafizullah Sarwary<small>Geoinformatics engineer</small></span></a><nav aria-label="Main navigation"><a href="index.html">All projects</a><a href="mailto:sarwary.hafiz@gmail.com">Contact</a></nav></header>'''
+
+
+END = '''<footer class="case-footer"><a href="../">Back to the portfolio</a><p>Geospatial Intelligence. Earth Observation. AI</p></footer></body></html>'''
+
+
+def external(label, url, cls=''):
+    # Same-tab links keep navigation predictable and need no JavaScript.
+    return f'<a class="{cls}" href="{e(url, quote=True)}">{e(label)}</a>'
+
+
+def statistics(p):
+    if not p['stats']:
+        return ''
+    stats = ''.join(f'<div><dt>{e(value)}</dt><dd>{e(label)}</dd></div>' for value, label in p['stats'])
+    note = f'<p class="metric-note">{e(p["metricNote"])}</p>' if p.get('metricNote') else ''
+    return f'<dl class="case-stats">{stats}</dl>{note}'
+
+
+for p in PROJECTS:
+    sections = [('Research question / problem', 'focus'), ('Data and methodology', 'data'),
+                ('My contribution · shared work', 'contribution'), ('Results and outcomes', 'results'),
+                ('Limitations and future improvements', 'limits')]
+    text = ''.join(f'<section class="case-section" aria-labelledby="{key}"><h2 id="{key}">{label}</h2><p>{e(p[key])}</p></section>' for label, key in sections)
+    links = ([('Live demonstration', p['url'])] if p.get('url') else []) + [('Code and documentation', f"https://github.com/hafizsarwary/{p['repo']}")] + p['extraLinks']
+    sources = ' · '.join(external(label, url) for label, url in p['sources'])
+    caption = 'Project preview. Original figures and data are available through the project links.'
+    if p['id'] == 'arno':
+        caption = 'Terrain render from the project materials. This preview is separate from the reported flood-depth simulations.'
+    if p['id'] == 'evspot':
+        caption = 'Portfolio illustration. Open the demonstration to inspect the actual suitability map.'
+    markup = start(p['title'] + ' | Hafizullah Sarwary', p['focus'], f"projects/{p['id']}.html") + f'''
+<main id="content" class="case-layout"><article class="case-paper">
+<p class="eyebrow">Project case study</p><h1>{e(p['title'])}</h1><p class="case-meta">{e(p['location'])}</p>
+{statistics(p)}{text}
+<section class="case-section" id="resources" aria-labelledby="resources-title"><h2 id="resources-title">Code, report and demonstration</h2><div class="resource-links">{''.join(external(label, url, 'resource-link') for label, url in links)}</div></section>
+<div class="source-note"><p>{e(p['creditLine'])}</p><p>Sources: {sources}</p></div>
+</article><aside class="case-aside"><figure><img src="../assets/portfolio/{p['thumbnail']}" alt="{e(p['title'])}: project preview" width="600" height="450"><figcaption>{caption}</figcaption></figure><p class="aside-label">At a glance</p><p>{e(p['summary'])}</p><a class="back-link" href="index.html">Browse all projects</a></aside></main>''' + END
+    (ROOT / f"projects/{p['id']}.html").write_text(markup + '\n', encoding='utf-8')
+
+cards = ''.join(f'''<article class="directory-card"><a class="directory-image" href="{p['id']}.html"><img src="../assets/portfolio/{p['thumbnail']}" alt="" width="480" height="320" loading="lazy"></a><div><p class="eyebrow">{e(p['location'])}</p><h2><a href="{p['id']}.html">{e(p['title'])}</a></h2><p>{e(p['focus'])}</p><a class="read-link" href="{p['id']}.html">Read case study<span class="sr-only">: {e(p['title'])}</span></a></div></article>''' for p in PROJECTS)
+directory = start('Project case studies | Hafizullah Sarwary', 'Research questions, methods, shared contributions, results and limitations across nine geoinformatics projects.', 'projects/') + f'''<main class="directory" id="content"><p class="eyebrow">Selected work</p><h1>Research, maps &amp; tools.</h1><p class="directory-intro">Each case study brings together the question, data, method, shared contribution and results, with limitations and links to the original work.</p><div class="directory-grid">{cards}</div></main>''' + END
+(ROOT / 'projects/index.html').write_text(directory + '\n', encoding='utf-8')
+
+home = (ROOT / 'index.html').read_text(encoding='utf-8')
+meta = metadata('Hafizullah Sarwary | Geospatial Intelligence, Earth Observation & AI', 'Geoinformatics engineer exploring the Earth through data. Research case studies in spatial AI, hydrology, Earth observation and environmental analysis.')
+home = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', '<!-- sharing:start -->\n' + meta + '\n<!-- sharing:end -->', home, flags=re.S)
+rail = []
+eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+for i, p in enumerate(PROJECTS):
+    rail.append(f'''<li class="project-card {p.get('imageClass', '')}{' is-selected' if i == 0 else ''}" data-index="{i}"><a class="card-destination" href="projects/{p['id']}.html" aria-label="{e(p['title'])}: read case study"><img class="card-image" src="assets/portfolio/{p['thumbnail']}" alt="" loading="{'eager' if i < 4 else 'lazy'}" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>{e(p.get('cardTitle', p['title']))}</h3></div></a><button type="button" class="preview-button" aria-label="Preview {e(p['title'])}" aria-pressed="{str(i == 0).lower()}">{eye}</button></li>''')
+home = re.sub(r'(<ul class="project-rail" id="project-rail"[^>]*>).*?(</ul>)', lambda m: m[1] + '\n' + '\n'.join(rail) + '\n' + m[2], home, flags=re.S)
+index_cards = ''.join(f'<article class="index-card"><h3>{e(p["title"])}</h3><p>{e(p["focus"])}</p><a href="projects/{p["id"]}.html">Read case study</a></article>' for p in PROJECTS)
+home = re.sub(r'(<div class="project-index" id="project-index">).*?(</div>\s*</dialog>)', lambda m: m[1] + index_cards + m[2], home, flags=re.S)
+fallback = '<noscript><section class="no-script"><h2>Project case studies</h2><p>Read the project descriptions and follow their source links. These pages work without JavaScript.</p>' + ''.join(f'<article><h3><a href="projects/{p["id"]}.html">{e(p["title"])}</a></h3><p>{e(p["focus"])}</p></article>' for p in PROJECTS) + '</section></noscript>'
+home = re.sub(r'<noscript>.*?</noscript>', lambda m: fallback, home, flags=re.S)
+data = json.dumps(PROJECTS, ensure_ascii=False).replace('</', '<\\/')
+home = re.sub(r'<!-- project-data:start -->.*?<!-- project-data:end -->', lambda m: '<!-- project-data:start -->\n<script id="project-data" type="application/json">' + data + '</script>\n<!-- project-data:end -->', home, flags=re.S)
+(ROOT / 'index.html').write_text(home, encoding='utf-8')
+print(f'Built {len(PROJECTS)} static case studies, project directory and homepage links.')
