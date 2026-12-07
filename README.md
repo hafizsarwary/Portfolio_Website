@@ -6,9 +6,9 @@ A portfolio for my geospatial intelligence, Earth observation and AI projects. T
 
 ## Use the page
 
-Each project card first opens a case study covering the question, data and methods, contribution, results, limitations and source links. The small eye button previews that project on the page. Previous/next controls cycle through the projects; the pause button controls automatic previews. The Projects menu lists all nine case studies, and About presents my career story, timeline, current research and contact links.
+Each project card first opens a case study covering the question, data and methods, contribution, results, limitations and source links. The small eye button previews that project on the page. Previous/next buttons above the cards scroll the gallery manually. A visible scrollbar sits directly below the cards, and the total project count appears beside the controls. Nothing advances automatically. The Projects menu lists all nine case studies, and About presents my career story, timeline, current research and contact links.
 
-On mobile, the introduction sits above a horizontally scrollable card row. Keyboard controls, native dialogs, focus styles and reduced-motion preferences are supported. Automatic previews pause while the cards are being used, while the page has keyboard focus or an open dialog, and when the browser tab is hidden.
+On mobile, the introduction sits above a horizontally scrollable card row. Keyboard controls, native dialogs, focus styles and reduced-motion preferences are supported. Swipe, use the scrollbar, or focus the card rail and press the left/right arrow keys to browse. The eye button changes the featured project only when selected.
 
 ## Run locally
 
@@ -24,16 +24,16 @@ Open `http://localhost:8000`. GitHub Pages serves the main branch's root folder.
 
 - `index.html`: homepage, static project cards, introduction and dialogs.
 - `projects/`: nine standalone case studies and a project directory; readable without JavaScript.
-- `assets/portfolio/projects.json`: project copy, source references and carousel settings.
+- `assets/portfolio/projects.json`: project copy, source references and preview settings.
 - `scripts/build_portfolio.py`: rebuilds the case studies and homepage project links using Python’s standard library.
 - `assets/portfolio/case-studies.css`: shared case-study and project-directory styling.
 - `assets/portfolio/showcase.css`: layout, typography, transitions and mobile styles.
-- `assets/portfolio/showcase.js`: carousel and dialog behaviour.
+- `assets/portfolio/showcase.js`: manual gallery navigation and dialog behaviour.
 - `assets/portfolio/`: compressed background images, project previews and the personal monogram.
 
-Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The carousel adds previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. DAQIQ, EVspot and FloodLens use the supplied dashboard screenshots, saved as lossless WebP without changing their pixels. Displayed counts belong to those snapshots.
+Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The gallery adds manual previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. DAQIQ, EVspot and FloodLens use the supplied dashboard screenshots, saved as lossless WebP without changing their pixels. Displayed counts belong to those snapshots.
 
-Backgrounds and project previews are compressed for web delivery. The social-sharing image is loaded separately by sharing platforms. Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
+Backgrounds and project previews are compressed for web delivery. The social-sharing image is loaded separately by sharing platforms. Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks.
 
 ## Project authorship
 
@@ -66,3 +66,7 @@ AirView now links to its read-only GitHub Pages explorer. Project map previews i
 The homepage, project directory and each case study include canonical URLs, Open Graph metadata and large-image social cards. `assets/portfolio/share-preview.png` is a 1200 × 630 preview using the personal monogram and real project map captures. Platforms may cache an older preview after publication.
 
 Metrics are copied from the linked project sources and labelled with their evaluation context. Projects without documented quantitative results describe their outputs rather than claiming measured performance. DAQIQ’s source notebook uses spatially grouped cross-validation with partial spatial separation. Arno remains a preliminary simulation study.
+
+## Repository scope
+
+Only the current homepage, case studies, their assets, favicons, project data and the content-generation script are kept. Unused template pages, libraries, fonts, images, draft text files and the old CV PDF have been removed.

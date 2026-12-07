@@ -80,7 +80,14 @@
 
       <div class="project-gallery">
         <div class="gallery-heading"><p>Selected work</p><a class="text-button" href="projects/" data-open="projects-dialog">View all projects</a></div>
-        <ul class="project-rail" id="project-rail" aria-label="Project links">
+        <div class="gallery-controls" aria-label="Project browsing controls">
+          <p class="gallery-count"><strong id="project-total">9</strong> projects</p>
+          <div class="direction-buttons">
+            <button class="round-button" id="previous-project" aria-label="Scroll to previous projects" aria-controls="project-rail" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button class="round-button" id="next-project" aria-label="Scroll to next projects" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <ul class="project-rail" id="project-rail" tabindex="0" aria-label="Project cards; scroll horizontally to browse">
 <li class="project-card terrain is-selected" data-index="0"><a class="card-destination" href="projects/arno.html" aria-label="Arno flood assessment: read case study"><img class="card-image" src="assets/portfolio/arno-card.webp" alt="" loading="eager" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>Arno flood assessment</h3></div></a><button type="button" class="preview-button" aria-label="Preview Arno flood assessment" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></li>
 <li class="project-card " data-index="1"><a class="card-destination" href="projects/daqiq.html" aria-label="DAQIQ — Explainable Spatial AI: read case study"><img class="card-image" src="assets/portfolio/daqiq-dashboard.webp" alt="" loading="eager" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>DAQIQ</h3></div></a><button type="button" class="preview-button" aria-label="Preview DAQIQ — Explainable Spatial AI" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></li>
 <li class="project-card contain" data-index="2"><a class="card-destination" href="projects/soil.html" aria-label="Soil indicators: read case study"><img class="card-image" src="assets/portfolio/soil-card.webp" alt="" loading="eager" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>Soil indicators</h3></div></a><button type="button" class="preview-button" aria-label="Preview Soil indicators" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></li>
@@ -91,15 +98,8 @@
 <li class="project-card " data-index="7"><a class="card-destination" href="projects/airview.html" aria-label="AirView Lombardia: read case study"><img class="card-image" src="assets/portfolio/airview-card.webp" alt="" loading="lazy" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>AirView Lombardia</h3></div></a><button type="button" class="preview-button" aria-label="Preview AirView Lombardia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></li>
 <li class="project-card " data-index="8"><a class="card-destination" href="projects/floodlens.html" aria-label="FloodLens Italy: read case study"><img class="card-image" src="assets/portfolio/floodlens-dashboard.webp" alt="" loading="lazy" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>FloodLens Italy</h3></div></a><button type="button" class="preview-button" aria-label="Preview FloodLens Italy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></li>
 </ul>
-        <div class="carousel-controls">
-          <div class="direction-buttons">
-            <button class="round-button" id="previous-project" aria-label="Previous featured project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-            <button class="round-button" id="next-project" aria-label="Next featured project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-          </div>
-          <button class="autoplay-button" id="autoplay-button" aria-label="Pause automatic project previews" aria-pressed="false"><svg viewBox="0 0 24 24" id="autoplay-icon" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
-          <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
-          <p class="project-counter"><span id="current-project">01</span><span class="counter-total">/ 09</span></p>
-        </div>
+        <div class="gallery-scroll-wrap"><input class="gallery-scroll" id="gallery-scroll" type="range" min="0" max="1000" value="0" aria-label="Scroll project cards" aria-controls="project-rail"></div>
+
       </div>
     </section>
 

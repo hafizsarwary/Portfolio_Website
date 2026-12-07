@@ -99,6 +99,7 @@ directory = start('Project case studies | Hafizullah Sarwary', 'Research questio
 home = (ROOT / 'index.html').read_text(encoding='utf-8')
 meta = metadata('Hafizullah Sarwary | Geospatial Intelligence, Earth Observation & AI', 'Geoinformatics engineer exploring the Earth through data. Research case studies in spatial AI, hydrology, Earth observation and environmental analysis.')
 home = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', '<!-- sharing:start -->\n' + meta + '\n<!-- sharing:end -->', home, flags=re.S)
+home = re.sub(r'(<strong id="project-total">)\d+(</strong>)', lambda m: m[1] + str(len(PROJECTS)) + m[2], home)
 rail = []
 eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
 for i, p in enumerate(PROJECTS):

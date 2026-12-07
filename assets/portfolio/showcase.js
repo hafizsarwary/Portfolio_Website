@@ -11,13 +11,7 @@
   let visibleLayer = 0;
   let transitionId = 0;
   let copyTimer;
-  let autoplay = !reducedMotion.matches;
-  let hovering = false;
-  let focused = false;
-  let elapsed = 0;
-  let lastFrame = 0;
   let opener = null;
-  const interval = 11000;
   rail.querySelectorAll('.project-card').forEach((card, i) => {
     const button = card.querySelector('.preview-button');
     button.addEventListener('click', () => showProject(i, true));
@@ -43,7 +37,6 @@
     active = (i + projects.length) % projects.length;
     const project = projects[active];
     stage.dataset.project = project.id;
-    elapsed = 0;
     const requestId = ++transitionId;
     const copy = document.getElementById('story-copy');
     window.clearTimeout(copyTimer);
@@ -65,9 +58,9 @@
       card.classList.toggle('is-selected', j === active);
       card.querySelector('button').setAttribute('aria-pressed', String(j === active));
     });
-    document.getElementById('current-project').textContent = String(active + 1).padStart(2, '0');
     const selected = rail.children[active];
-    rail.scrollTo({left:Math.max(0, selected.offsetLeft - rail.offsetLeft - 3), behavior:reducedMotion.matches || immediate ? 'instant' : 'smooth'});
+    const inset = parseFloat(window.getComputedStyle(rail).paddingLeft);
+    rail.scrollTo({left:Math.max(0, selected.offsetLeft - rail.offsetLeft - inset), behavior:reducedMotion.matches || immediate ? 'instant' : 'smooth'});
     changeBackground(project, requestId);
     if (manual) {
       document.getElementById('slide-announcement').textContent = `Featured project ${active + 1} of ${projects.length}: ${project.title}.`;
@@ -75,21 +68,37 @@
     }
   }
 
-  document.getElementById('previous-project').addEventListener('click', () => showProject(active - 1, true));
-  document.getElementById('next-project').addEventListener('click', () => showProject(active + 1, true));
-  const autoplayButton = document.getElementById('autoplay-button');
-  function updateAutoplayButton() {
-    autoplayButton.setAttribute('aria-label', autoplay ? 'Pause automatic project previews' : 'Play automatic project previews');
-    autoplayButton.setAttribute('aria-pressed', String(!autoplay));
-    document.getElementById('autoplay-icon').innerHTML = autoplay ? '<path d="M9 6v12M15 6v12"/>' : '<path d="m9 5 10 7-10 7Z"/>';
+  const previous = document.getElementById('previous-project');
+  const next = document.getElementById('next-project');
+  const scrollbar = document.getElementById('gallery-scroll');
+  document.getElementById('project-total').textContent = projects.length;
+  function updateScrollControls() {
+    const maximum = rail.scrollWidth - rail.clientWidth;
+    previous.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= maximum - 2;
+    scrollbar.disabled = maximum <= 0;
+    scrollbar.value = maximum > 0 ? Math.round(1000 * rail.scrollLeft / maximum) : 0;
+    scrollbar.setAttribute('aria-valuetext', `${Math.round(Number(scrollbar.value) / 10)}% through ${projects.length} projects`);
+    scrollbar.style.setProperty('--thumb-size', `${Math.max(44, Math.min(160, rail.clientWidth * rail.clientWidth / rail.scrollWidth))}px`);
   }
-  autoplayButton.addEventListener('click', () => {autoplay = !autoplay; elapsed = 0; updateAutoplayButton();});
-  reducedMotion.addEventListener('change', () => {if (reducedMotion.matches) autoplay = false; updateAutoplayButton();});
-  const gallery = document.querySelector('.project-gallery');
-  gallery.addEventListener('pointerenter', event => {if(event.pointerType === 'mouse') hovering = true;});
-  gallery.addEventListener('pointerleave', () => {hovering = false;});
-  stage.addEventListener('focusin', () => {focused = true;});
-  stage.addEventListener('focusout', event => {focused = stage.contains(event.relatedTarget);});
+  function scrollCards(direction) {
+    rail.scrollBy({left: direction * rail.clientWidth * .8, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+  previous.addEventListener('click', () => scrollCards(-1));
+  next.addEventListener('click', () => scrollCards(1));
+  scrollbar.addEventListener('input', () => {
+    rail.scrollTo({left: Number(scrollbar.value) / 1000 * (rail.scrollWidth - rail.clientWidth), behavior:'instant'});
+  });
+  rail.addEventListener('scroll', updateScrollControls, {passive:true});
+  new ResizeObserver(updateScrollControls).observe(rail);
+  rail.addEventListener('keydown', event => {
+    if (event.target !== rail || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      scrollCards(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  updateScrollControls();
 
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -103,29 +112,8 @@
       const bounds = dialog.getBoundingClientRect();
       if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
     });
-    dialog.addEventListener('close', () => {elapsed = 0; opener?.focus({preventScroll:true});});
+    dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
   });
-  document.addEventListener('keydown', event => {
-    if (document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if ((event.target === document.body || event.target.closest('.project-gallery')) && ['ArrowLeft','ArrowRight'].includes(event.key)) {
-      event.preventDefault(); showProject(active + (event.key === 'ArrowRight' ? 1 : -1), true);
-    }
-  });
-  document.addEventListener('visibilitychange', () => {lastFrame = 0;});
-  function frame(timestamp) {
-    const delta = lastFrame ? Math.min(timestamp - lastFrame, 100) : 0;
-    lastFrame = timestamp;
-    const paused = !autoplay || hovering || focused || document.hidden || document.querySelector('dialog[open]');
-    if (!paused) elapsed += delta;
-    document.getElementById('progress-fill').style.transform = `scaleX(${elapsed / interval})`;
-    if (elapsed >= interval) showProject(active + 1);
-    window.requestAnimationFrame(frame);
-  }
   const linkedProject = projects.findIndex(project => '#' + project.id === location.hash);
   if (linkedProject >= 0) showProject(linkedProject, false, true);
-  updateAutoplayButton();
-  window.requestAnimationFrame(frame);
-  window.addEventListener('load', () => {
-    [...new Set(projects.map(project => project.background))].forEach(background => {const image = new Image(); image.src = asset + background;});
-  }, {once:true});
 })();
