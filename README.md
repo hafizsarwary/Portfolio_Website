@@ -31,9 +31,9 @@ Open `http://localhost:8000`. GitHub Pages serves the main branch's root folder.
 - `assets/portfolio/showcase.js`: carousel and dialog behaviour.
 - `assets/portfolio/`: compressed background images, project previews and the personal monogram.
 
-Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The carousel adds previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. The EVspot card uses a small original charging-station illustration.
+Edit `assets/portfolio/projects.json`, then run `python scripts/build_portfolio.py`. The generated HTML is committed, so GitHub Pages needs no build step. Project descriptions and links work with JavaScript disabled. The carousel adds previews to those static links. Backgrounds are credited geographical context; project screenshots and original figures provide the card previews. Figures were resized for web delivery without redrawing or recolouring. EVspot uses the supplied dashboard screenshot, saved as lossless WebP without changing its pixels. The displayed counts belong to that snapshot.
 
-The new page assets are approximately 4.3 MB, including all background scenes and project previews. Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
+The new page assets are approximately 4.6 MB, including the background scenes and project previews (excluding the separate social-sharing image). Google Fonts supplies Manrope and Barlow Condensed, with system fallbacks. Older template assets remain in the repository but are not loaded by the current page.
 
 ## Team work
 
@@ -49,7 +49,7 @@ Background imagery is from NASA Earth Observatory:
 - [Southern Afghanistan](https://science.nasa.gov/earth/earth-observatory/dust-storm-over-afghanistan-13709/), Terra / MODIS, 17 August 2004. Image courtesy Jacques Descloitres, NASA GSFC.
 - [Milan](https://science.nasa.gov/earth/earth-observatory/milano-cortina-2026/), Landsat 8 / OLI. Image by Lauren Dauphin, NASA Earth Observatory, using USGS data.
 
-These scenes are visual context, separate from the project datasets and results. The Forlì background and the DAQIQ, Afghanistan, LSM, AirView and FloodLens previews are captures of the actual project maps. SHUD's terrain preview, the soil chart and package logos come from their existing project materials. Original source figures remain in the project repositories.
+These scenes are visual context, separate from the project datasets and results. The Forlì background and the DAQIQ, Afghanistan, LSM, AirView, EVspot and FloodLens previews are captures of the actual project maps. SHUD's terrain preview, the soil chart and package logos come from their existing project materials. Original source figures remain in the project repositories.
 
 NASA imagery use follows its [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). The design takes layout inspiration from the supplied reference, with original content and branding.
 

@@ -254,7 +254,7 @@
     "summary": "An interactive charging-site suitability map combining retail proximity and distance from mapped charging sites. Change the weights to examine how the relative scores shift.",
     "method": "OpenStreetMap · GeoPandas · Streamlit",
     "type": "Live application",
-    "thumbnail": "evspot-card.svg",
+    "thumbnail": "evspot-card.webp",
     "background": "milan.webp",
     "credit": "Milan · NASA / USGS Landsat 8",
     "url": "https://evspot-milan.streamlit.app/",
