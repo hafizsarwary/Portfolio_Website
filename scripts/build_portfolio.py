@@ -32,8 +32,9 @@ def site_header(active, prefix='../'):
     links = ''.join(f'<a href="{prefix + destination if destination else prefix or "./"}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>' for key, label, destination in items)
     return f'''<header class="site-header"><div class="header-inner">
 <a class="identity" href="{prefix or './'}" aria-label="Hafizullah Sarwary, home"><img src="{prefix}favicon.svg?v=hs1" width="44" height="44" alt=""><span><strong>Hafizullah Sarwary</strong><small>Geoinformatics engineer</small></span></a>
-<nav class="site-nav" aria-label="Main navigation">{links}</nav>
-</div></header>'''
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<nav class="site-nav" id="main-navigation" aria-label="Main navigation">{links}</nav>
+</div></header><script src="{prefix}assets/portfolio/navigation.js" defer></script>'''
 
 
 def metadata(title, description, path=''):
