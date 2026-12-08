@@ -7,6 +7,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://hafizsarwary.github.io/Portfolio_Website/'
 PROJECTS = json.loads((ROOT / 'assets/portfolio/projects.json').read_text(encoding='utf-8'))
+# Homepage curation is independent of the complete technical project directory.
+FEATURED = [
+    {**next(p for p in PROJECTS if p['id'] == project_id), 'cardTitle': title, 'title': title}
+    for project_id, title in [('arno', 'Arno flood'), ('daqiq', 'DAQIQ'),
+                             ('afghanistan', 'Drought & displacement')]
+]
+FEATURED.append({
+    'id': 'entrepreneurship', 'title': 'Entrepreneurship',
+    'imageClass': 'business-card',
+    'destination': 'entrepreneurship/', 'cardType': 'Business stories',
+    'thumbnailPath': 'assets/entrepreneurship/ghazni-chief-after.webp',
+    'background': 'afghanistan.webp',
+    'credit': 'Southern Afghanistan, 17 August 2004 · NASA Terra / MODIS',
+    'focus': 'The stories behind Sawda.af and Ghazni Chief: building businesses with limited resources.'
+})
 e = html.escape
 
 
@@ -110,26 +125,33 @@ directory = start('Project case studies | Hafizullah Sarwary', 'Research questio
 home = (ROOT / 'index.html').read_text(encoding='utf-8')
 meta = metadata('Hafizullah Sarwary | Geospatial Intelligence, Earth Observation & AI', 'Geoinformatics engineer exploring the Earth through data. Research case studies in spatial AI, hydrology, Earth observation and environmental analysis.')
 home = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', '<!-- sharing:start -->\n' + meta + '\n<!-- sharing:end -->', home, flags=re.S)
-segments = ''.join(f'<button class="project-segment" type="button" aria-label="Show project {i + 1} of {len(PROJECTS)}: {e(p["title"])}" aria-pressed="{str(i == 0).lower()}"></button>' for i, p in enumerate(PROJECTS))
-navigation = f'''<div class="gallery-pagination" role="group" aria-label="Project navigation">
-  <p class="gallery-position" aria-label="Project 1 of {len(PROJECTS)}"><span id="current-project">01</span><span class="position-total">/ <span id="project-total">{len(PROJECTS):02d}</span></span></p>
-  <div class="project-segments" role="group" aria-label="Choose a project">{segments}</div>
+segments = ''.join(f'<button class="project-segment" type="button" aria-label="Show featured item {i + 1} of {len(FEATURED)}: {e(p["title"])}" aria-pressed="{str(i == 0).lower()}"></button>' for i, p in enumerate(FEATURED))
+navigation = f'''<div class="gallery-pagination" role="group" aria-label="Featured work navigation">
+  <p class="gallery-position" aria-label="Featured item 1 of {len(FEATURED)}"><span id="current-project">01</span><span class="position-total">/ <span id="project-total">{len(FEATURED):02d}</span></span></p>
+  <div class="project-segments" role="group" aria-label="Choose featured work">{segments}</div>
   <div class="direction-buttons">
-    <button class="round-button" id="previous-project" aria-label="Previous project" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5"/></svg></button>
-    <button class="round-button next-project" id="next-project" aria-label="Next project" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5"/></svg></button>
+    <button class="round-button" id="previous-project" aria-label="Previous featured item" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5"/></svg></button>
+    <button class="round-button next-project" id="next-project" aria-label="Next featured item" aria-controls="project-rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5"/></svg></button>
   </div>
 </div>'''
 home = re.sub(r'<!-- project-navigation:start -->.*?<!-- project-navigation:end -->', lambda m: '<!-- project-navigation:start -->\n' + navigation + '\n<!-- project-navigation:end -->', home, flags=re.S)
 rail = []
 eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
-for i, p in enumerate(PROJECTS):
-    rail.append(f'''<li class="project-card {p.get('imageClass', '')}{' is-selected' if i == 0 else ''}" data-index="{i}"><a class="card-destination" href="projects/{p['id']}.html" aria-label="{e(p['title'])}: read case study"><img class="card-image" src="assets/portfolio/{p['thumbnail']}" alt="" loading="{'eager' if i < 4 else 'lazy'}" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">Case study</span><h3>{e(p.get('cardTitle', p['title']))}</h3></div></a><button type="button" class="preview-button" aria-label="Preview {e(p['title'])}" aria-pressed="{str(i == 0).lower()}">{eye}</button></li>''')
+for i, p in enumerate(FEATURED):
+    destination = p.get('destination', f"projects/{p['id']}.html")
+    thumbnail = p.get('thumbnailPath') or f"assets/portfolio/{p['thumbnail']}"
+    card_type = p.get('cardType', 'Case study')
+    rail.append(f'''<li class="project-card {p.get('imageClass', '')}{' is-selected' if i == 0 else ''}" data-index="{i}"><a class="card-destination" href="{destination}" aria-label="{e(p['title'])}: {'read business stories' if p['id'] == 'entrepreneurship' else 'read case study'}"><img class="card-image" src="{thumbnail}" alt="" loading="eager" decoding="async"><span class="card-shade"></span><div class="card-copy"><span class="card-type">{card_type}</span><h3>{e(p.get('cardTitle', p['title']))}</h3></div></a><button type="button" class="preview-button" aria-label="Preview background for {e(p['title'])}" aria-pressed="{str(i == 0).lower()}">{eye}</button></li>''')
 home = re.sub(r'(<ul class="project-rail" id="project-rail"[^>]*>).*?(</ul>)', lambda m: m[1] + '\n' + '\n'.join(rail) + '\n' + m[2], home, flags=re.S)
 index_cards = ''.join(f'<article class="index-card"><h3>{e(p["title"])}</h3><p>{e(p["focus"])}</p><a href="projects/{p["id"]}.html">Read case study</a></article>' for p in PROJECTS)
 home = re.sub(r'(<div class="project-index" id="project-index">).*?(</div>\s*</dialog>)', lambda m: m[1] + index_cards + m[2], home, flags=re.S)
-fallback = '<noscript><section class="no-script"><h2>Project case studies</h2><p>Read the project descriptions and follow their source links. These pages work without JavaScript.</p>' + ''.join(f'<article><h3><a href="projects/{p["id"]}.html">{e(p["title"])}</a></h3><p>{e(p["focus"])}</p></article>' for p in PROJECTS) + '</section></noscript>'
+fallback_articles = []
+for p in FEATURED:
+    destination = p.get('destination', f"projects/{p['id']}.html")
+    fallback_articles.append(f'<article><h3><a href="{destination}">{e(p["title"])}</a></h3><p>{e(p["focus"])}</p></article>')
+fallback = '<noscript><section class="no-script"><h2>Featured work</h2><p>Read the selected case studies and business stories. These pages work without JavaScript.</p>' + ''.join(fallback_articles) + '<p><a href="projects/">View all projects</a></p></section></noscript>'
 home = re.sub(r'<noscript>.*?</noscript>', lambda m: fallback, home, flags=re.S)
-data = json.dumps(PROJECTS, ensure_ascii=False).replace('</', '<\\/')
+data = json.dumps([{key: p[key] for key in ('id', 'title', 'background', 'credit')} for p in FEATURED], ensure_ascii=False).replace('</', '<\\/')
 home = re.sub(r'<!-- project-data:start -->.*?<!-- project-data:end -->', lambda m: '<!-- project-data:start -->\n<script id="project-data" type="application/json">' + data + '</script>\n<!-- project-data:end -->', home, flags=re.S)
 (ROOT / 'index.html').write_text(home, encoding='utf-8')
 # Every standalone page and Home share the same header and link order.
@@ -144,7 +166,7 @@ for filename, active, prefix in [('index.html', 'home', ''),
         about_meta = metadata('About | Hafizullah Sarwary', 'Hafizullah Sarwary’s career journey, experience, education and research interests.', 'about/')
         page = re.sub(r'<!-- sharing:start -->.*?<!-- sharing:end -->', lambda m: '<!-- sharing:start -->\n' + about_meta + '\n<!-- sharing:end -->', page, flags=re.S)
     page_path.write_text(page, encoding='utf-8')
-# Keep the standalone business page discoverable without changing the technical gallery.
+# Keep the standalone pages discoverable in the sitemap.
 urls = [BASE, BASE + 'projects/'] + [BASE + f'projects/{p["id"]}.html' for p in PROJECTS]
 if (ROOT / 'entrepreneurship/index.html').is_file():
     urls.append(BASE + 'entrepreneurship/')
@@ -159,4 +181,4 @@ if contact_path.is_file():
     contact_path.write_text(contact, encoding='utf-8')
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls) + '</urlset>\n'
 (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
-print(f'Built {len(PROJECTS)} static case studies, project directory and homepage links.')
+print(f'Built {len(PROJECTS)} static case studies, project directory and {len(FEATURED)} homepage features.')

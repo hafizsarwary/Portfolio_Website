@@ -10,12 +10,11 @@
   let active = 0;
   let visibleLayer = 0;
   let transitionId = 0;
-  let copyTimer;
   let opener = null;
   rail.querySelectorAll('.project-card').forEach((card, i) => {
     const button = card.querySelector('.preview-button');
     button.addEventListener('click', () => showProject(i, true));
-    button.title = `Preview ${projects[i].title}`;
+    button.title = `Preview background for ${projects[i].title}`;
   });
 
   async function changeBackground(project, requestId) {
@@ -38,35 +37,19 @@
     const project = projects[active];
     stage.dataset.project = project.id;
     const requestId = ++transitionId;
-    const copy = document.getElementById('story-copy');
-    window.clearTimeout(copyTimer);
-    const updateCopy = () => {
-      document.getElementById('project-location').textContent = project.location;
-      document.getElementById('project-title').replaceChildren(...project.lines.map(line => {
-        const span = document.createElement('span'); span.textContent = line; return span;
-      }));
-      document.getElementById('project-summary').textContent = project.summary;
-      document.getElementById('project-method').textContent = project.method;
-      document.getElementById('project-link').href = `projects/${project.id}.html`;
-      document.getElementById('project-link-label').textContent = 'Read case study';
-      document.getElementById('repository-link').href = `projects/${project.id}.html#resources`;
-      copy.classList.remove('is-changing');
-    };
-    if (immediate || reducedMotion.matches) updateCopy();
-    else { copy.classList.add('is-changing'); copyTimer = window.setTimeout(updateCopy, 180); }
     rail.querySelectorAll('.project-card').forEach((card, j) => {
       card.classList.toggle('is-selected', j === active);
       card.querySelector('button').setAttribute('aria-pressed', String(j === active));
     });
     document.getElementById('current-project').textContent = String(active + 1).padStart(2, '0');
-    document.querySelector('.gallery-position').setAttribute('aria-label', `Project ${active + 1} of ${projects.length}`);
+    document.querySelector('.gallery-position').setAttribute('aria-label', `Featured item ${active + 1} of ${projects.length}`);
     document.querySelectorAll('.project-segment').forEach((segment, j) => segment.setAttribute('aria-pressed', String(j === active)));
     const selected = rail.children[active];
     const inset = parseFloat(window.getComputedStyle(rail).paddingLeft);
     rail.scrollTo({left:Math.max(0, selected.offsetLeft - rail.offsetLeft - inset), behavior:reducedMotion.matches || immediate ? 'instant' : 'smooth'});
     changeBackground(project, requestId);
     if (manual) {
-      document.getElementById('slide-announcement').textContent = `Featured project ${active + 1} of ${projects.length}: ${project.title}.`;
+      document.getElementById('slide-announcement').textContent = `Featured item ${active + 1} of ${projects.length}: ${project.title}.`;
       window.history.replaceState(null, '', '#' + project.id);
     }
   }
@@ -111,5 +94,5 @@
     dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
   });
   const linkedProject = projects.findIndex(project => '#' + project.id === location.hash);
-  if (linkedProject >= 0) showProject(linkedProject, false, true);
+  showProject(linkedProject >= 0 ? linkedProject : 0, false, true);
 })();

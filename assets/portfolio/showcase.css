@@ -1185,9 +1185,13 @@ h1:focus {
   min-width: 0;
 }
 
-.showcase[data-project="lsm"] h1,.showcase[data-project="afghanistan"] h1 {
-  font-size: clamp(54px,5.2vw,96px);
+.home-intro h1 {
+  font-size: clamp(48px,4.6vw,78px);
+  line-height: 1.02;
 }
+.home-intro .section-label>span {flex:0 0 30px}
+.home-intro .project-actions>a {display:inline-flex;align-items:center;min-height:44px}
+.showcase .business-card .card-copy h3 {font-size:clamp(16px,1.35vw,22px)}
 
 @media(max-width:800px) {
   .landscape-shade {
@@ -1223,8 +1227,8 @@ h1:focus {
   .site-dialog {
     font-size: 16px;
   }
-  .showcase[data-project="lsm"] h1,.showcase[data-project="afghanistan"] h1 {
-    font-size: clamp(54px,12vw,92px);
+  .home-intro h1 {
+    font-size: clamp(48px,8.5vw,72px);
   }
 }
 
