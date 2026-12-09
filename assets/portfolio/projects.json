@@ -390,5 +390,15 @@
     "projectType": "Independent project",
     "collaborative": false,
     "status": "Under development"
+  },
+  {
+    "id": "chronoterra",
+    "title": "ChronoTerra 🌍",
+    "location": "Geography, time & art · Independent experiment",
+    "summary": "An interactive world-map clock where geography, time and art come together.",
+    "focus": "The world, in one moment. Hover over a country to discover its local time, click to set the clock and explore different time zones.",
+    "thumbnail": "chronoterra-card.png",
+    "url": "chronoterra/",
+    "readme": "projects/chronoterra/README.md"
   }
 ]

@@ -85,7 +85,38 @@ def statistics(p):
     return f'<dl class="case-stats">{stats}</dl>{note}'
 
 
+def readme_body(filename):
+    """Render the plain headings, lists and paragraphs used by project READMEs."""
+    def inline(value):
+        value = e(value).replace('\\\n', '<br>\n')
+        value = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', value)
+        return re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)', r'<a href="\2">\1</a>', value)
+
+    blocks = []
+    for block in (ROOT / filename).read_text(encoding='utf-8').strip().split('\n\n'):
+        if block.startswith('# '):
+            blocks.append(f'<h1>{inline(block[2:])}</h1>')
+        elif block.startswith('### '):
+            blocks.append(f'<p class="case-meta">{inline(block[4:])}</p>')
+        elif block.startswith('## '):
+            blocks.append(f'<h2>{inline(block[3:])}</h2>')
+        elif block.startswith('- '):
+            blocks.append('<ul>' + ''.join(f'<li>{inline(line[2:])}</li>' for line in block.splitlines()) + '</ul>')
+        else:
+            blocks.append(f'<p>{inline(block)}</p>')
+    return '\n'.join(blocks)
+
+
 for p in PROJECTS:
+    if p.get('readme'):
+        markup = start(p['title'] + ' | Hafizullah Sarwary', p['focus'], f"projects/{p['id']}.html") + f'''
+<main id="content" class="case-layout"><article class="case-paper">
+<p class="eyebrow">Creative geography experiment</p>
+<div class="resource-links"><a class="resource-link" href="{e(p['url'], quote=True)}">Launch ChronoTerra</a><a class="resource-link" href="chronoterra/README.md">Read README</a><a class="resource-link" href="https://github.com/hafizsarwary/Portfolio_Website/tree/main/projects/chronoterra">View source</a></div>
+<div class="project-readme">{readme_body(p['readme'])}</div>
+</article><aside class="case-aside"><figure><a href="{e(p['url'], quote=True)}"><img src="../assets/portfolio/{p['thumbnail']}" alt="ChronoTerra interactive world-map clock with marble country textures" width="1440" height="900"></a><figcaption>ChronoTerra: the interactive world-map clock.</figcaption></figure><p class="aside-label">Try it yourself</p><p>{e(p['summary'])}</p><a class="resource-link" href="{e(p['url'], quote=True)}">Explore the map</a><p><a class="back-link" href="index.html">Browse all projects</a></p></aside></main>''' + END
+        (ROOT / f"projects/{p['id']}.html").write_text(markup + '\n', encoding='utf-8')
+        continue
     contribution_label = 'My contribution · shared work' if p.get('collaborative', True) else 'My contribution'
     sections = [('Research question / problem', 'focus'), ('Data and methodology', 'data'),
                 (contribution_label, 'contribution'), ('Results and outcomes', 'results'),
@@ -119,8 +150,8 @@ for p in PROJECTS:
 </article><aside class="case-aside"><figure><img src="../assets/portfolio/{p['thumbnail']}" alt="{e(p['title'])}: project preview" width="600" height="450"><figcaption>{caption}</figcaption></figure><p class="aside-label">At a glance</p><p>{e(p['summary'])}</p><a class="back-link" href="index.html">Browse all projects</a></aside></main>''' + END
     (ROOT / f"projects/{p['id']}.html").write_text(markup + '\n', encoding='utf-8')
 
-cards = ''.join(f'''<article class="directory-card"><a class="directory-image" href="{p['id']}.html"><img src="../assets/portfolio/{p['thumbnail']}" alt="" width="480" height="320" loading="lazy"></a><div><p class="eyebrow">{e(p['location'])}</p><h2><a href="{p['id']}.html">{e(p['title'])}</a></h2><p>{e(p['focus'])}</p><a class="read-link" href="{p['id']}.html">Read case study<span class="sr-only">: {e(p['title'])}</span></a></div></article>''' for p in PROJECTS)
-directory = start('Project case studies | Hafizullah Sarwary', 'Research questions, methods, shared contributions, results and limitations across nine geoinformatics projects.', 'projects/') + f'''<main class="directory" id="content"><p class="eyebrow">Selected work</p><h1>Research, maps &amp; tools.</h1><p class="directory-intro">Each case study brings together the question, data, method, shared contribution and results, with limitations and links to the original work.</p><div class="directory-grid">{cards}</div></main>''' + END
+cards = ''.join(f'''<article class="directory-card"><a class="directory-image" href="{p['id']}.html"><img src="../assets/portfolio/{p['thumbnail']}" alt="" width="480" height="320" loading="lazy"></a><div><p class="eyebrow">{e(p['location'])}</p><h2><a href="{p['id']}.html">{e(p['title'])}</a></h2><p>{e(p['focus'])}</p><a class="read-link" href="{p['id']}.html">{'Explore project' if p.get('readme') else 'Read case study'}<span class="sr-only">: {e(p['title'])}</span></a></div></article>''' for p in PROJECTS)
+directory = start('Project case studies | Hafizullah Sarwary', 'Geoinformatics research, maps, tools and creative experiments by Hafizullah Sarwary.', 'projects/') + f'''<main class="directory" id="content"><p class="eyebrow">Selected work</p><h1>Research, maps &amp; tools.</h1><p class="directory-intro">Explore geoinformatics research, maps, tools and creative experiments, with project stories and links to try the work.</p><div class="directory-grid">{cards}</div></main>''' + END
 (ROOT / 'projects/index.html').write_text(directory + '\n', encoding='utf-8')
 
 home = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -169,6 +200,7 @@ for filename, active, prefix in [('index.html', 'home', ''),
     page_path.write_text(page, encoding='utf-8')
 # Keep the standalone pages discoverable in the sitemap.
 urls = [BASE, BASE + 'projects/'] + [BASE + f'projects/{p["id"]}.html' for p in PROJECTS]
+urls += [BASE + 'projects/' + p['url'] for p in PROJECTS if p.get('readme')]
 if (ROOT / 'entrepreneurship/index.html').is_file():
     urls.append(BASE + 'entrepreneurship/')
 if (ROOT / 'about/index.html').is_file():
